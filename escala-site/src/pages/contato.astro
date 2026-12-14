@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { siteData } from '../lib/site-data';
+const title = 'Contato';
+const description = 'Fale com o Guia da Escala: envie correções, dúvidas sobre o calendário ou sugestões de novas escalas e artigos.';
+---
+<Base title={title} description={description} path="/contato/" crumbs={[{ name: 'Contato', path: '/contato/' }]}>
+  <div class="wrap">
+    <header class="hero"><h1>Contato</h1></header>
+    <article class="prose">
+      <p>Quer corrigir uma informação, sugerir uma escala ou tirar uma dúvida sobre como usar o calendário? Escreva para <a href={`mailto:${siteData.contact.email}`}>{siteData.contact.email}</a>.</p>
+      <p>Respondemos dúvidas sobre o funcionamento do site. Não damos consultoria jurídica nem trabalhista: para o seu caso, procure o RH, o sindicato da sua categoria ou um advogado.</p>
+      <p>Se encontrar uma data de feriado ou um limite de jornada desatualizado, avise: manteremos a página corrigida.</p>
+    </article>
+  </div>
+</Base>

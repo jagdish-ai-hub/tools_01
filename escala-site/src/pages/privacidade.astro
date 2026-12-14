@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { siteData } from '../lib/site-data';
+const title = 'Política de privacidade';
+const description = 'Como o Guia da Escala trata dados: cálculos no navegador, armazenamento local, cookies de publicidade do Google AdSense e seus direitos pela LGPD.';
+---
+<Base title={title} description={description} path="/privacidade/" crumbs={[{ name: 'Privacidade', path: '/privacidade/' }]}>
+  <div class="wrap">
+    <header class="hero"><h1>Política de privacidade</h1></header>
+    <article class="prose">
+      <p>Esta política explica quais dados o Guia da Escala (guiadaescala.online) usa, em linguagem simples, conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p>
+      <h2>O que você digita no calendário</h2>
+      <p>O tipo de escala, a data e a hora do primeiro dia de trabalho e o nome ou função opcionais ficam no seu navegador. Eles são usados só para montar o calendário na sua tela, e não são enviados para servidores do site.</p>
+      <p>Para lembrar a sua última escala, guardamos esses campos no armazenamento local do navegador (localStorage). Você pode apagá-los limpando os dados do site no navegador ou tocando em “Voltar ao exemplo”.</p>
+      <h2>Links de compartilhamento</h2>
+      <p>O link de compartilhamento leva os dados da escala no próprio endereço (por exemplo, ?escala=12x36&amp;inicio=2027-01-02). Quem receber o link vê o mesmo calendário. Se você colocar um nome no campo opcional, ele também vai no link. Evite incluir informações pessoais sensíveis.</p>
+      <h2>Publicidade e cookies</h2>
+      <p>O site pode exibir anúncios do Google AdSense. O Google e seus parceiros podem usar cookies para exibir anúncios com base em visitas anteriores a este e a outros sites. Você pode gerenciar a personalização de anúncios nas <a href="https://adssettings.google.com" rel="noopener">configurações de anúncios do Google</a>.</p>
+      <h2>Dados de acesso</h2>
+      <p>Como em qualquer site, o provedor de hospedagem (Cloudflare) registra dados técnicos de acesso, como endereço IP e tipo de navegador, para segurança e funcionamento do serviço.</p>
+      <h2>Seus direitos</h2>
+      <p>A LGPD garante direitos como confirmar o tratamento, acessar, corrigir e pedir a eliminação de dados pessoais. Como não coletamos cadastro, a maior parte dos dados fica só no seu dispositivo. Para qualquer pedido, escreva para <a href={`mailto:${siteData.contact.email}`}>{siteData.contact.email}</a>.</p>
+      <p class="muted">Última atualização: 14 de dezembro de 2026.</p>
+    </article>
+  </div>
+</Base>

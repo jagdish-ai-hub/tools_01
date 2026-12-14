@@ -1,0 +1,5 @@
+[
+  { "from": "1988-10-05", "weeklyHours": 44, "weeklyRestDays": 1 },
+  { "from": "2026-12-16", "weeklyHours": 42, "weeklyRestDays": 2 },
+  { "from": "2027-12-16", "weeklyHours": 40, "weeklyRestDays": 2 }
+]

@@ -1,0 +1,21 @@
+---
+import { CATEGORIES, dateBr, type Post } from '../lib/blog';
+interface Props { posts: Post[]; heading?: string; id?: string }
+const { posts, heading = 'Leia também', id = 'leia-tambem' } = Astro.props;
+---
+{posts.length > 0 && (
+  <section aria-labelledby={id}>
+    <h2 id={id}>{heading}</h2>
+    <ul class="posts">
+      {posts.map((p) => (
+        <li>
+          <a class="post-row" href={`/blog/${p.id}/`}>
+            <span class={`chip chip-${p.data.category}`}>{CATEGORIES[p.data.category].name}</span>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

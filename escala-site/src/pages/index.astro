@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import ShiftTool from '../components/ShiftTool.astro';
+import PatternCard from '../components/PatternCard.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { allPosts } from '../lib/blog';
+import { absoluteUrl, patterns, questions, siteData } from '../lib/site-data';
+
+const posts = (await allPosts()).slice(0, 4);
+const title = 'Gerador de Escala de Trabalho Grátis | Guia da Escala';
+const description = 'Gerador de escala de trabalho grátis: escolha 12x36, 24x48, 5x2, 6x1 e outras, veja folgas e plantões do ano, imprima, salve em PDF ou envie no WhatsApp.';
+const faq = [
+  { q: 'Como fazer uma escala de trabalho?', a: 'Escolha o tipo de escala (por exemplo, 12x36 ou 5x2), informe o primeiro dia de trabalho e a hora de início. O calendário mostra todos os dias de trabalho e de folga do mês e do ano.' },
+  { q: 'O gerador de escala é gratuito?', a: 'Sim. Não precisa de cadastro nem de aplicativo, e os dados que você digita ficam no seu navegador.' },
+  { q: 'Posso imprimir ou enviar o calendário?', a: 'Pode. Há botões para imprimir em A4 ou salvar em PDF, exportar para a agenda do celular (.ics), compartilhar no WhatsApp e copiar o link.' },
+  { q: 'A jornada de trabalho mudou em 2026?', a: 'Sim. A jornada normal máxima passou de 44 para 42 horas semanais em 16 de dezembro de 2026 e cai para 40 horas em 16 de dezembro de 2027. O calendário sinaliza as semanas acima do limite.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: siteData.name, url: siteData.url, inLanguage: 'pt-BR' },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: siteData.name, url: siteData.url, logo: absoluteUrl('/favicon.svg') },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Gerador de escala de trabalho',
+    url: siteData.url,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Qualquer',
+    inLanguage: 'pt-BR',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const popular = ['como-funciona-a-escala-12x36', 'escala-12x36-fim-da-6x1', 'jornada-42-horas', 'adicional-noturno-como-calcular'];
+---
+<Base title={title} description={description} path="/" jsonLd={jsonLd}>
+  <div class="band" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Para quem trabalha em escala</p>
+      <h1>Gerador de escala de trabalho</h1>
+      <p class="lead">Escolha a escala, o primeiro dia de trabalho e veja o ano inteiro: plantões, folgas, domingos, feriados e horas noturnas. Imprima, salve em PDF ou mande no WhatsApp.</p>
+      <ul class="ticks"><li>Grátis e sem cadastro</li><li>Feito para o celular</li><li>Dados só no seu navegador</li></ul>
+    </header>
+
+    <ShiftTool pattern="12x36" />
+    <AdSlot slot="top" />
+
+    <section id="escalas" aria-labelledby="escalas-t">
+      <h2 id="escalas-t">Escolha o tipo de escala</h2>
+      <p class="muted" style="max-width:42rem">Cada escala tem a sua página, com o calendário, exemplos e o que as regras dizem. As barras mostram os primeiros 14 dias de cada ciclo.</p>
+      <ul class="cards cols-3">{patterns.map((p) => <li><PatternCard pattern={p} /></li>)}</ul>
+    </section>
+
+    <section class="prose" aria-labelledby="mudou">
+      <h2 id="mudou">A jornada de trabalho mudou: 42 horas desde 16/12/2026</h2>
+      <p>A Emenda Constitucional 141/2026 reduziu a jornada normal máxima de 44 para 42 horas por semana em 16 de dezembro de 2026, e ela cai para 40 horas em 16 de dezembro de 2027. O descanso semanal remunerado passou a ser de dois dias. Por isso a escala 6x1 deixou de caber como jornada normal e a 5x2 virou o padrão.</p>
+      <p>Cada calendário aqui mostra as horas por semana e marca as semanas que passam do limite em vigor na data (44, 42 ou 40 horas). Veja os detalhes em <a href="/perguntas/jornada-42-horas/">jornada de 42 horas: datas e o que muda</a>.</p>
+    </section>
+
+    <section aria-labelledby="perg">
+      <h2 id="perg">Perguntas mais buscadas</h2>
+      <ul class="posts">
+        {popular.map((s) => questions.find((q) => q.slug === s)!).map((q) => (
+          <li><a class="post-row" href={`/perguntas/${q.slug}/`}><h3>{q.title}</h3><p>{q.shortAnswer}</p></a></li>
+        ))}
+      </ul>
+      <p><a href="/perguntas/">Ver todas as perguntas</a></p>
+    </section>
+
+    <RelatedPosts posts={posts} heading="Do blog" />
+    <AdSlot slot="middle" />
+    <div class="prose"><FaqBlock items={faq} /></div>
+    <AdSlot slot="bottom" />
+  </div>
+</Base>

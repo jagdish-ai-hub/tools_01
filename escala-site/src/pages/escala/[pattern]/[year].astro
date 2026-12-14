@@ -1,0 +1,59 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ShiftTool from '../../../components/ShiftTool.astro';
+import FaqBlock from '../../../components/FaqBlock.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { absoluteUrl, getPattern, holidaysByYear, patterns, siteData } from '../../../lib/site-data';
+import { longDate, weekday, WEEKDAYS_PT } from '../../../lib/dates';
+
+export function getStaticPaths() {
+  return patterns.flatMap((p) => siteData.years.map((y) => ({ params: { pattern: p.slug, year: String(y) } })));
+}
+const p = getPattern(Astro.params.pattern!);
+const year = Number(Astro.params.year);
+const path = `/escala/${p.slug}/${year}/`;
+const title = `Calendário ${p.short} ${year}: imprimir e baixar grátis`;
+const description = `Calendário ${year} da escala ${p.short} com folgas, feriados e domingos. Escolha o primeiro dia e imprima em A4, salve em PDF ou envie.`;
+const hols = (holidaysByYear[year] ?? []).filter((h) => h.type === 'nacional');
+const faq = [
+  { q: `Como imprimir o calendário da escala ${p.short} de ${year}?`, a: 'Informe o primeiro dia de trabalho, deixe a aba Ano aberta e toque em Imprimir / salvar PDF. A página sai em uma folha A4 na horizontal, com os 12 meses.' },
+  { q: 'Posso colocar o calendário na agenda do celular?', a: 'Sim. O botão .ics baixa um arquivo com todos os plantões do ano, que você abre no Google Agenda, no calendário do iPhone ou no Outlook.' },
+];
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  ogImage={`/og/${p.slug}.png`}
+  ogTitle={`Calendário ${p.short} ${year} para imprimir`}
+  bodyClass="year-page"
+  crumbs={[{ name: 'Escalas', path: '/#escalas' }, { name: p.name, path: `/escala/${p.slug}/` }, { name: String(year), path }]}
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}
+>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Calendário para imprimir</p>
+      <h1>Calendário {p.short} {year}</h1>
+      <p class="lead">Os 12 meses de {year} com os dias de trabalho e de folga da {p.name.toLowerCase()}. Informe o seu primeiro dia de trabalho para o calendário refletir a sua escala.</p>
+    </header>
+    <ShiftTool pattern={p.slug} startView="ano" heading="Seu calendário do ano" />
+    <AdSlot slot="top" />
+    <div class="prose">
+      {hols.length > 0 && (
+        <>
+          <h2>Feriados nacionais de {year}</h2>
+          <p>Os feriados aparecem marcados no calendário. Em {p.unit === 'hours' ? 'escalas de plantão' : 'escalas em rodízio'}, cada um pode cair em dia de trabalho ou de folga.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th scope="col">Data</th><th scope="col">Dia</th><th scope="col">Feriado</th></tr></thead>
+              <tbody>{hols.map((h) => <tr><td>{longDate(h.date)}</td><td>{WEEKDAYS_PT[weekday(h.date)]}</td><td>{h.name}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p class="muted">Lista completa e pontos facultativos em <a href="/feriados-2027/">Feriados 2027</a>.</p>
+        </>
+      )}
+      <FaqBlock items={faq} />
+      <p><a href={`/escala/${p.slug}/`}>Voltar para a página da {p.name.toLowerCase()}</a></p>
+    </div>
+  </div>
+</Base>

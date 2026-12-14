@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShiftTool from '../../components/ShiftTool.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import RelatedPosts from '../../components/RelatedPosts.astro';
+import LegalBanner from '../../components/LegalBanner.astro';
+import NightCalc from '../../components/NightCalc.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { allPosts, postsForPattern } from '../../lib/blog';
+import { getPattern, getQuestion, questions, siteData } from '../../lib/site-data';
+
+export function getStaticPaths() {
+  return questions.map((q) => ({ params: { slug: q.slug } }));
+}
+const q = getQuestion(Astro.params.slug!);
+const path = `/perguntas/${q.slug}/`;
+const posts = postsForPattern(await allPosts(), q.embedTool).slice(0, 3);
+const relatedQ = q.related.map(getQuestion);
+const patternLinks = (q.relatedPatterns ?? [q.embedTool]).map(getPattern);
+const fmt = (s: string) => { const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; };
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: q.title, acceptedAnswer: { '@type': 'Answer', text: q.shortAnswer } }, ...q.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))] },
+];
+---
+<Base
+  title={q.title}
+  description={q.metaDescription}
+  path={path}
+  ogImage={`/og/${q.embedTool}.png`}
+  crumbs={[{ name: 'Perguntas', path: '/perguntas/' }, { name: q.title, path }]}
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Pergunta</p>
+      <h1>{q.title}</h1>
+      <p class="answer">{q.shortAnswer}</p>
+      {q.legal && <p class="meta">Última checagem das fontes: {fmt(siteData.lastLegalCheck)}</p>}
+    </header>
+
+    {q.legal && <LegalBanner />}
+    {q.calculator === 'adicional-noturno' && <NightCalc />}
+
+    <ShiftTool pattern={q.embedTool} heading={`Monte sua escala ${getPattern(q.embedTool).short}`} />
+    <AdSlot slot="top" />
+
+    <div class="two-col">
+      <article class="prose">
+        {q.sections.map((s) => (
+          <>
+            <h2>{s.h2}</h2>
+            {s.body.map((t) => <p>{t}</p>)}
+          </>
+        ))}
+        {q.tables?.map((t) => (
+          <div class="table-wrap">
+            <table class="data">
+              <caption>{t.caption}</caption>
+              <thead><tr>{t.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+              <tbody>{t.rows.map((r) => <tr>{r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+            </table>
+          </div>
+        ))}
+        {q.sources.length > 0 && (
+          <>
+            <h2>Fontes</h2>
+            <ul>{q.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+          </>
+        )}
+        <AdSlot slot="middle" />
+        <FaqBlock items={q.faq} />
+      </article>
+      <aside>
+        <div class="aside-box">
+          <h2>Calendários</h2>
+          <ul>
+            {patternLinks.map((p) => <li><a href={`/escala/${p.slug}/`}>Escala {p.short}</a></li>)}
+            <li><a href="/feriados-2027/">Feriados de 2027</a></li>
+          </ul>
+        </div>
+        {relatedQ.length > 0 && (
+          <div class="aside-box" style="margin-top:1rem">
+            <h2>Outras perguntas</h2>
+            <ul>{relatedQ.map((r) => <li><a href={`/perguntas/${r.slug}/`}>{r.title}</a></li>)}</ul>
+          </div>
+        )}
+      </aside>
+    </div>
+    <RelatedPosts posts={posts} heading="Artigos relacionados" />
+    <AdSlot slot="bottom" />
+  </div>
+</Base>

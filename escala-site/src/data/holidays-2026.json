@@ -1,0 +1,23 @@
+{
+  "year": 2026,
+  "country": "BR",
+  "source": "Federal calendar pattern (Portaria MGI 11.460/2025 for 2026); Easter 2026 is 5 April",
+  "holidays": [
+    { "date": "2026-01-01", "weekday": "quinta", "name": "Confraternização Universal", "type": "nacional" },
+    { "date": "2026-02-16", "weekday": "segunda", "name": "Carnaval", "type": "ponto_facultativo" },
+    { "date": "2026-02-17", "weekday": "terça", "name": "Carnaval", "type": "ponto_facultativo" },
+    { "date": "2026-02-18", "weekday": "quarta", "name": "Quarta-feira de Cinzas (até 14h)", "type": "ponto_facultativo" },
+    { "date": "2026-04-03", "weekday": "sexta", "name": "Paixão de Cristo", "type": "nacional" },
+    { "date": "2026-04-21", "weekday": "terça", "name": "Tiradentes", "type": "nacional" },
+    { "date": "2026-05-01", "weekday": "sexta", "name": "Dia Mundial do Trabalho", "type": "nacional" },
+    { "date": "2026-06-04", "weekday": "quinta", "name": "Corpus Christi", "type": "ponto_facultativo" },
+    { "date": "2026-09-07", "weekday": "segunda", "name": "Independência do Brasil", "type": "nacional" },
+    { "date": "2026-10-12", "weekday": "segunda", "name": "Nossa Senhora Aparecida", "type": "nacional" },
+    { "date": "2026-11-02", "weekday": "segunda", "name": "Finados", "type": "nacional" },
+    { "date": "2026-11-15", "weekday": "domingo", "name": "Proclamação da República", "type": "nacional" },
+    { "date": "2026-11-20", "weekday": "sexta", "name": "Dia Nacional de Zumbi e da Consciência Negra", "type": "nacional" },
+    { "date": "2026-12-24", "weekday": "quinta", "name": "Véspera de Natal (após 13h)", "type": "ponto_facultativo" },
+    { "date": "2026-12-25", "weekday": "sexta", "name": "Natal", "type": "nacional" },
+    { "date": "2026-12-31", "weekday": "quinta", "name": "Véspera de Ano Novo (após 13h)", "type": "ponto_facultativo" }
+  ]
+}

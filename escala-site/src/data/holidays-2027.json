@@ -1,0 +1,23 @@
+{
+  "year": 2027,
+  "country": "BR",
+  "source": "Federal calendar pattern (Portaria MGI 11.460/2025 for 2026); 2027 dates computed, recheck against the 2027 portaria",
+  "holidays": [
+    { "date": "2027-01-01", "weekday": "sexta", "name": "Confraternização Universal", "type": "nacional" },
+    { "date": "2027-02-08", "weekday": "segunda", "name": "Carnaval", "type": "ponto_facultativo" },
+    { "date": "2027-02-09", "weekday": "terça", "name": "Carnaval", "type": "ponto_facultativo" },
+    { "date": "2027-02-10", "weekday": "quarta", "name": "Quarta-feira de Cinzas (até 14h)", "type": "ponto_facultativo" },
+    { "date": "2027-03-26", "weekday": "sexta", "name": "Paixão de Cristo", "type": "nacional" },
+    { "date": "2027-04-21", "weekday": "quarta", "name": "Tiradentes", "type": "nacional" },
+    { "date": "2027-05-01", "weekday": "sábado", "name": "Dia Mundial do Trabalho", "type": "nacional" },
+    { "date": "2027-05-27", "weekday": "quinta", "name": "Corpus Christi", "type": "ponto_facultativo" },
+    { "date": "2027-09-07", "weekday": "terça", "name": "Independência do Brasil", "type": "nacional" },
+    { "date": "2027-10-12", "weekday": "terça", "name": "Nossa Senhora Aparecida", "type": "nacional" },
+    { "date": "2027-11-02", "weekday": "terça", "name": "Finados", "type": "nacional" },
+    { "date": "2027-11-15", "weekday": "segunda", "name": "Proclamação da República", "type": "nacional" },
+    { "date": "2027-11-20", "weekday": "sábado", "name": "Dia Nacional de Zumbi e da Consciência Negra", "type": "nacional" },
+    { "date": "2027-12-24", "weekday": "sexta", "name": "Véspera de Natal (após 13h)", "type": "ponto_facultativo" },
+    { "date": "2027-12-25", "weekday": "sábado", "name": "Natal", "type": "nacional" },
+    { "date": "2027-12-31", "weekday": "sexta", "name": "Véspera de Ano Novo (após 13h)", "type": "ponto_facultativo" }
+  ]
+}

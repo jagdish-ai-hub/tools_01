@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { patterns } from '../lib/site-data';
+---
+<Base title="Página não encontrada | Guia da Escala" description="A página que você procura não existe ou mudou de endereço. Volte ao gerador de escala de trabalho." path="/404/" noindex>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Erro 404</p>
+      <h1>Não achamos esta página</h1>
+      <p class="lead">O endereço pode ter mudado ou ter sido digitado errado. Volte ao início ou escolha uma escala.</p>
+      <p><a class="btn" href="/">Ir para o gerador de escala</a></p>
+    </header>
+    <ul class="tabs-row">{patterns.map((p) => <li><a href={`/escala/${p.slug}/`}>{p.name}</a></li>)}</ul>
+  </div>
+</Base>

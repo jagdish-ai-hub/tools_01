@@ -1,0 +1,674 @@
+[
+  {
+    "slug": "12x36",
+    "name": "Escala 12x36",
+    "short": "12x36",
+    "unit": "hours",
+    "cycle": [
+      {
+        "kind": "work",
+        "hours": 12
+      },
+      {
+        "kind": "rest",
+        "hours": 36
+      }
+    ],
+    "defaultStartTime": "07:00",
+    "breakMinutes": 60,
+    "cycleLabel": "12h de trabalho, 36h de folga",
+    "cycleDays": "2 dias",
+    "shiftsIn28": "14",
+    "typicalUse": "Hospitais, segurança, portaria e casas de repouso",
+    "tagline": "Trabalha 12 horas e descansa 36. A mais buscada.",
+    "title": "Escala 12x36: calendário 2027 para imprimir e baixar",
+    "metaDescription": "Monte sua escala 12x36 grátis: escolha o primeiro plantão e veja todos os dias de trabalho e folga de 2027. Imprima, salve em PDF ou envie no WhatsApp.",
+    "h1": "Calendário da escala 12x36",
+    "ogTitle": "Escala 12x36 2027: monte seu calendário grátis",
+    "intro": "Na escala 12x36 você trabalha 12 horas e descansa 36. Escolha o dia e a hora do primeiro plantão e veja, mês a mês, todos os plantões e folgas do ano, com feriados, domingos e horas noturnas.",
+    "explanation": [
+      {
+        "h2": "Como funciona a escala 12x36",
+        "body": [
+          "O ciclo dura dois dias: 12 horas de trabalho seguidas de 36 horas de descanso. Como o ciclo não é de sete dias, os plantões andam pela semana: num mês você trabalha em alguns domingos e feriados e em outros não. Por isso é preciso um calendário para saber quais.",
+          "Em um mês de 30 ou 31 dias são 15 ou 16 plantões, e 14 em fevereiro. Numa janela de 28 dias são sempre 14."
+        ]
+      },
+      {
+        "h2": "Quantas horas por semana",
+        "body": [
+          "As semanas se alternam: numa você faz 36 horas (3 plantões) e na outra 48 horas (4 plantões). A média é de 42 horas por semana quando o intervalo de 1 hora é pago, e de 38,5 horas quando ele é descontado da jornada.",
+          "Com a redução da jornada normal para 42 horas em 16 de dezembro de 2026 e para 40 horas em 16 de dezembro de 2027, a conta da 12x36 passa a ser acompanhada de perto. A emenda não diz se as semanas são medidas uma a uma ou pela média, e ainda não há decisão de tribunal aplicando a regra à 12x36. O calendário mostra as duas leituras: média do ciclo e semana a semana."
+        ]
+      }
+    ],
+    "example": {
+      "date": "2027-01-02",
+      "time": "07:00",
+      "heading": "Exemplo: primeiro plantão em 2 de janeiro de 2027, às 07:00",
+      "text": "Quem começa no sábado, 2 de janeiro, trabalha em 2, 4, 6... até 30 de janeiro: são 15 plantões em janeiro. Em fevereiro os plantões caem nos dias ímpares (1, 3, 5...) e são 14. Já quem começa às 19:00 cumpre plantões noturnos: das 22h às 5h são 7 horas no relógio, que valem 8 horas em hora noturna reduzida."
+    },
+    "legalNotes": [
+      "A 12x36 é admitida pelo art. 59-A da CLT, por acordo individual escrito ou por convenção ou acordo coletivo.",
+      "O intervalo para refeição pode ser concedido ou indenizado. O pagamento mensal é entendido como já remunerando o descanso semanal remunerado e os feriados trabalhados. A Súmula 444 do TST, mais antiga, falava em pagamento em dobro dos feriados trabalhados e os tribunais ainda discutem como as duas regras se encaixam: confira o seu acordo ou convenção coletiva.",
+      "O adicional noturno (mínimo de 20%) vale para as horas entre 22h e 5h, e a hora noturna urbana tem 52 minutos e 30 segundos."
+    ],
+    "faq": [
+      {
+        "q": "Quantos plantões tem a escala 12x36 por mês?",
+        "a": "Em meses de 30 e 31 dias são 15 ou 16 plantões; em fevereiro são 14. A conta depende do dia do primeiro plantão."
+      },
+      {
+        "q": "A escala 12x36 continua valendo com a jornada de 42 horas?",
+        "a": "Ela continua prevista no art. 59-A da CLT. A emenda constitucional não trata da 12x36 de forma expressa, e a forma de medir as semanas ainda não foi decidida pelos tribunais. Confira o acordo da sua categoria."
+      },
+      {
+        "q": "Como saber em quais domingos e feriados eu trabalho?",
+        "a": "Informe a data do primeiro plantão: o calendário marca todos os plantões do ano, com os domingos e feriados em destaque e o resumo mensal."
+      }
+    ],
+    "questions": [
+      "como-funciona-a-escala-12x36",
+      "escala-12x36-trabalha-quantos-dias-no-mes",
+      "folgas-na-escala-12x36",
+      "escala-12x36-recebe-feriado",
+      "escala-12x36-noturna-adicional",
+      "escala-12x36-vantagens-e-desvantagens",
+      "escala-12x36-fim-da-6x1"
+    ],
+    "related": [
+      "24x48",
+      "12x60",
+      "5x2"
+    ]
+  },
+  {
+    "slug": "24x48",
+    "name": "Escala 24x48",
+    "short": "24x48",
+    "unit": "hours",
+    "cycle": [
+      {
+        "kind": "work",
+        "hours": 24
+      },
+      {
+        "kind": "rest",
+        "hours": 48
+      }
+    ],
+    "defaultStartTime": "07:00",
+    "breakMinutes": 60,
+    "cycleLabel": "24h de trabalho, 48h de folga",
+    "cycleDays": "3 dias",
+    "shiftsIn28": "9 ou 10",
+    "typicalUse": "Bombeiros, segurança e alguns serviços de saúde",
+    "tagline": "Trabalha 24 horas e descansa 48.",
+    "title": "Escala 24x48: calendário 2027 grátis para imprimir",
+    "metaDescription": "Gere sua escala 24x48 grátis: informe o primeiro plantão e veja plantões e folgas de 2027. Imprima, salve em PDF ou envie no WhatsApp.",
+    "h1": "Calendário da escala 24x48",
+    "ogTitle": "Escala 24x48 2027: monte seu calendário grátis",
+    "intro": "Na escala 24x48 você trabalha 24 horas seguidas e folga 48. O ciclo dura três dias, então os plantões caem em dias diferentes da semana a cada rodada. Informe o primeiro plantão e veja o ano inteiro.",
+    "explanation": [
+      {
+        "h2": "Como funciona a escala 24x48",
+        "body": [
+          "São 24 horas de trabalho (por exemplo, das 7h de um dia às 7h do dia seguinte) e 48 horas de descanso. O plantão pertence ao dia em que começa, e a manhã seguinte aparece no calendário como saída do plantão.",
+          "Numa janela de 28 dias são 9 ou 10 plantões. Como o ciclo tem três dias, em alguns meses você trabalha mais domingos e feriados do que em outros."
+        ]
+      },
+      {
+        "h2": "Horas por semana e horas noturnas",
+        "body": [
+          "A média é de 56 horas por semana, bem acima do limite de 42 horas (e de 40 a partir de 16 de dezembro de 2027). Por isso a 24x48 aparece sinalizada nas semanas acima do limite.",
+          "Um plantão das 7h às 7h passa pela madrugada inteira: são 7 horas no relógio entre 22h e 5h, que valem 8 horas em hora noturna reduzida."
+        ]
+      }
+    ],
+    "example": {
+      "date": "2027-03-01",
+      "time": "07:00",
+      "heading": "Exemplo: primeiro plantão em 1º de março de 2027, às 07:00",
+      "text": "Quem começa em 1º de março trabalha nos dias 1, 4, 7, 10... e folga nos dois dias seguintes a cada plantão. Em março de 2027 são 11 plantões; em outros meses podem ser 10."
+    },
+    "legalNotes": [
+      "A 24x48 não está prevista na CLT. Em empresas privadas ela só existe por convenção ou acordo coletivo, e muitos tribunais já derrubaram jornadas de 24 horas feitas sem esse respaldo.",
+      "Servidores públicos, como bombeiros e policiais, seguem estatutos próprios."
+    ],
+    "faq": [
+      {
+        "q": "A escala 24x48 é legal?",
+        "a": "Na iniciativa privada ela só se sustenta com convenção ou acordo coletivo. No serviço público, o regime depende do estatuto da categoria. Confira o documento da sua categoria."
+      },
+      {
+        "q": "Quantos plantões a escala 24x48 tem por mês?",
+        "a": "Entre 10 e 11 em um mês de 30 ou 31 dias. Em 28 dias são 9 ou 10."
+      }
+    ],
+    "questions": [
+      "escala-12x36-noturna-adicional",
+      "jornada-42-horas"
+    ],
+    "related": [
+      "12x36",
+      "24x72",
+      "12x60"
+    ]
+  },
+  {
+    "slug": "24x72",
+    "name": "Escala 24x72",
+    "short": "24x72",
+    "unit": "hours",
+    "cycle": [
+      {
+        "kind": "work",
+        "hours": 24
+      },
+      {
+        "kind": "rest",
+        "hours": 72
+      }
+    ],
+    "defaultStartTime": "07:00",
+    "breakMinutes": 60,
+    "cycleLabel": "24h de trabalho, 72h de folga",
+    "cycleDays": "4 dias",
+    "shiftsIn28": "7",
+    "typicalUse": "Polícia e bombeiros (regras do setor público)",
+    "tagline": "Trabalha 24 horas e descansa 72.",
+    "title": "Escala 24x72: calendário 2027 grátis para imprimir",
+    "metaDescription": "Monte sua escala 24x72 grátis: informe o primeiro plantão e veja plantões e folgas de 2027 mês a mês. Imprima, salve em PDF ou envie no WhatsApp.",
+    "h1": "Calendário da escala 24x72",
+    "ogTitle": "Escala 24x72 2027: monte seu calendário grátis",
+    "intro": "Na escala 24x72 você trabalha 24 horas e folga 72, um ciclo de quatro dias. Informe o primeiro plantão e veja o ano inteiro.",
+    "explanation": [
+      {
+        "h2": "Como funciona a escala 24x72",
+        "body": [
+          "O ciclo é de 24 horas de plantão e três dias inteiros de folga. Em 28 dias são 7 plantões, e a média semanal é de 42 horas, bem menos que a 24x48.",
+          "Como o ciclo tem quatro dias, o plantão cai em dias da semana diferentes a cada rodada."
+        ]
+      }
+    ],
+    "example": {
+      "date": "2027-01-04",
+      "time": "07:00",
+      "heading": "Exemplo: primeiro plantão em 4 de janeiro de 2027, às 07:00",
+      "text": "Quem começa em 4 de janeiro trabalha nos dias 4, 8, 12, 16... Cada plantão termina às 7h da manhã seguinte, e depois vêm três dias de folga."
+    },
+    "legalNotes": [
+      "É uma escala típica de polícia e bombeiros, regida por estatutos e regras próprias do setor público.",
+      "Na iniciativa privada, jornadas de 24 horas só existem por convenção ou acordo coletivo. Confira o documento da sua categoria."
+    ],
+    "faq": [
+      {
+        "q": "Quantas horas por semana tem a escala 24x72?",
+        "a": "A média é de 42 horas por semana (24 horas em cada ciclo de 4 dias)."
+      },
+      {
+        "q": "Quantos plantões por mês?",
+        "a": "Em 28 dias são 7 plantões; em um mês de 30 ou 31 dias, 7 ou 8."
+      }
+    ],
+    "questions": [
+      "escala-12x36-noturna-adicional"
+    ],
+    "related": [
+      "24x48",
+      "12x36",
+      "12x60"
+    ]
+  },
+  {
+    "slug": "12x60",
+    "name": "Escala 12x60",
+    "short": "12x60",
+    "unit": "hours",
+    "cycle": [
+      {
+        "kind": "work",
+        "hours": 12
+      },
+      {
+        "kind": "rest",
+        "hours": 60
+      }
+    ],
+    "defaultStartTime": "07:00",
+    "breakMinutes": 60,
+    "cycleLabel": "12h de trabalho, 60h de folga",
+    "cycleDays": "3 dias",
+    "shiftsIn28": "9 ou 10",
+    "typicalUse": "Alguns hospitais e fábricas",
+    "tagline": "Trabalha 12 horas e descansa 60.",
+    "title": "Escala 12x60: calendário 2027 grátis para imprimir",
+    "metaDescription": "Gere sua escala 12x60 grátis: escolha o primeiro plantão e veja os dias de trabalho e folga de 2027. Imprima, salve em PDF ou envie no WhatsApp.",
+    "h1": "Calendário da escala 12x60",
+    "ogTitle": "Escala 12x60 2027: monte seu calendário grátis",
+    "intro": "Na escala 12x60 você trabalha 12 horas e descansa 60, um ciclo de três dias. Veja plantões, folgas, domingos e feriados de 2027.",
+    "explanation": [
+      {
+        "h2": "Como funciona a escala 12x60",
+        "body": [
+          "São 12 horas de trabalho e 60 horas (dois dias e meio) de descanso. Em 28 dias são 9 ou 10 plantões, e a média semanal fica em 28 horas.",
+          "Como o ciclo tem três dias, os plantões caminham pela semana e atingem domingos e feriados de forma irregular."
+        ]
+      }
+    ],
+    "example": {
+      "date": "2027-01-02",
+      "time": "07:00",
+      "heading": "Exemplo: primeiro plantão em 2 de janeiro de 2027, às 07:00",
+      "text": "Quem começa em 2 de janeiro às 07:00 trabalha nos dias 2, 5, 8, 11... e tem 60 horas de folga depois de cada plantão."
+    },
+    "legalNotes": [
+      "A 12x60 não tem regra própria na CLT. Ela costuma aparecer em convenção ou acordo coletivo, ou em contratos de saúde. Confira o documento da sua categoria."
+    ],
+    "faq": [
+      {
+        "q": "Qual a diferença entre 12x36 e 12x60?",
+        "a": "Na 12x36 a folga é de 36 horas e você trabalha cerca de 15 vezes por mês; na 12x60 a folga é de 60 horas e são 10 plantões por mês."
+      }
+    ],
+    "questions": [
+      "como-funciona-a-escala-12x36"
+    ],
+    "related": [
+      "12x36",
+      "24x48",
+      "24x72"
+    ]
+  },
+  {
+    "slug": "5x2",
+    "name": "Escala 5x2",
+    "short": "5x2",
+    "unit": "days",
+    "cycle": [
+      {
+        "kind": "work",
+        "days": 5,
+        "hoursPerDay": 8
+      },
+      {
+        "kind": "rest",
+        "days": 2
+      }
+    ],
+    "defaultStartTime": "08:00",
+    "breakMinutes": 0,
+    "cycleLabel": "5 dias de trabalho, 2 de folga",
+    "cycleDays": "7 dias",
+    "shiftsIn28": "20",
+    "typicalUse": "Escritórios, indústria e a nova jornada padrão",
+    "tagline": "Segunda a sexta. O novo padrão da jornada.",
+    "title": "Escala 5x2: calendário 2027 e jornada de 40 horas",
+    "metaDescription": "Monte sua escala 5x2 grátis e veja como ficam as 42 e 40 horas semanais. Escolha o primeiro dia e veja 2027. Imprima, salve em PDF ou envie no WhatsApp.",
+    "h1": "Calendário da escala 5x2",
+    "ogTitle": "Escala 5x2 2027: calendário e jornada de 40 horas",
+    "intro": "Na escala 5x2 você trabalha cinco dias e folga dois. É o formato que passa a ser o padrão com a redução da jornada: 42 horas a partir de 16 de dezembro de 2026 e 40 horas a partir de 16 de dezembro de 2027.",
+    "explanation": [
+      {
+        "h2": "Como funciona a escala 5x2",
+        "body": [
+          "São cinco dias de trabalho seguidos de dois de descanso, em ciclo de sete dias. Em 28 dias são 20 dias de trabalho. Com 8 horas por dia a semana tem 40 horas, e isso já cabe nos dois limites.",
+          "Para chegar às 42 horas da fase atual seriam 8h24 por dia, o que exige convenção ou acordo coletivo. Sem esse acordo, a conta é 5 x 8h = 40 horas. Você pode alterar as horas por dia no formulário."
+        ]
+      },
+      {
+        "h2": "Descanso semanal de dois dias",
+        "body": [
+          "A emenda também passa para dois os dias de descanso remunerado por semana, sendo um preferencialmente no domingo. Convenção coletiva pode calcular a média dos dois dias pelo mês, desde que o trabalhador tenha ao menos um dia de descanso em cada semana."
+        ]
+      }
+    ],
+    "example": {
+      "date": "2027-01-04",
+      "time": "08:00",
+      "heading": "Exemplo: primeiro dia na segunda-feira, 4 de janeiro de 2027",
+      "text": "Quem começa em uma segunda-feira trabalha de segunda a sexta e folga sábado e domingo. Os feriados que caem em dia útil, como Tiradentes (21 de abril de 2027, quarta-feira), aparecem marcados."
+    },
+    "legalNotes": [
+      "A 5x2 se encaixa nas novas regras desde que a jornada normal fique em até 8 horas por dia e 42 horas por semana (40 a partir de 16 de dezembro de 2027).",
+      "A emenda proíbe qualquer redução de salário por causa da jornada menor."
+    ],
+    "faq": [
+      {
+        "q": "A escala 5x2 vai ter 40 horas?",
+        "a": "Sim. A jornada normal cai para 42 horas em 16 de dezembro de 2026 e para 40 horas em 16 de dezembro de 2027. Cinco dias de 8 horas somam 40."
+      },
+      {
+        "q": "Posso trabalhar 8h24 por dia na 5x2?",
+        "a": "Somente se uma convenção ou acordo coletivo distribuir as 42 horas nesse formato durante a fase de 42 horas."
+      }
+    ],
+    "questions": [
+      "jornada-42-horas",
+      "escala-12x36-fim-da-6x1"
+    ],
+    "related": [
+      "6x1",
+      "4x3",
+      "4x2"
+    ]
+  },
+  {
+    "slug": "6x1",
+    "name": "Escala 6x1",
+    "short": "6x1",
+    "unit": "days",
+    "cycle": [
+      {
+        "kind": "work",
+        "days": 6,
+        "hoursPerDay": 7.3333333333
+      },
+      {
+        "kind": "rest",
+        "days": 1
+      }
+    ],
+    "defaultStartTime": "08:00",
+    "breakMinutes": 0,
+    "cycleLabel": "6 dias de trabalho, 1 de folga",
+    "cycleDays": "7 dias",
+    "shiftsIn28": "24",
+    "typicalUse": "Comércio e restaurantes (em retirada)",
+    "tagline": "Seis dias de trabalho e um de folga. O que mudou em 2026.",
+    "title": "Escala 6x1: calendário 2027 e o que mudou na lei",
+    "metaDescription": "Monte sua escala 6x1 grátis e veja o que muda com o descanso de dois dias por semana desde 16/12/2026. Imprima, salve em PDF ou envie no WhatsApp.",
+    "h1": "Calendário da escala 6x1 e o que mudou em 2026",
+    "ogTitle": "Escala 6x1 2027: o que mudou com a nova jornada",
+    "intro": "A escala 6x1 deixa de caber como jornada normal em 16 de dezembro de 2026, quando o descanso semanal remunerado passa a ser de dois dias. Monte seu calendário e veja as semanas sinalizadas.",
+    "explanation": [
+      {
+        "h2": "O que mudou em 16 de dezembro de 2026",
+        "body": [
+          "A Emenda Constitucional 141/2026, publicada em 16 de outubro de 2026, reduziu a jornada normal de 44 para 42 horas semanais a partir de 16 de dezembro de 2026 e para 40 horas a partir de 16 de dezembro de 2027. O descanso semanal remunerado passou de um para dois dias, sendo um preferencialmente no domingo.",
+          "Na 6x1 há um único dia de folga por semana, então ela deixa de caber como escala normal. Só se mantém onde convenção coletiva fizer a média dos dois dias de descanso pelo mês, garantindo ao menos um dia de descanso em cada semana."
+        ]
+      },
+      {
+        "h2": "Como funciona",
+        "body": [
+          "São seis dias de trabalho e um de folga, em ciclo de sete dias. Em 28 dias são 24 dias de trabalho. O calendário usa 7h20 por dia (44 horas por semana) e você pode alterar as horas por dia no formulário.",
+          "Depois de 16 de dezembro de 2026, as semanas com mais de 42 horas ou com menos de dois dias de descanso aparecem sinalizadas."
+        ]
+      }
+    ],
+    "example": {
+      "date": "2027-01-04",
+      "time": "08:00",
+      "heading": "Exemplo: primeiro dia na segunda-feira, 4 de janeiro de 2027",
+      "text": "Quem trabalha de segunda a sábado e folga no domingo tem 6 dias de trabalho por semana. Nas semanas após 16 de dezembro de 2026 o calendário mostra o aviso de descanso inferior a dois dias."
+    },
+    "legalNotes": [
+      "Desde 16 de dezembro de 2026 a 6x1 não atende ao descanso de dois dias por semana. Ela sobrevive onde há convenção coletiva que calcule a média de descanso pelo mês, com ao menos um dia de descanso em cada semana.",
+      "A emenda não permite redução de salário por causa da jornada menor. Cláusulas de convenção coletiva sobre jornada e descanso que conflitam com a emenda perderam efeito em 16 de dezembro de 2026."
+    ],
+    "faq": [
+      {
+        "q": "A escala 6x1 acabou?",
+        "a": "Ela deixou de caber como jornada normal desde 16 de dezembro de 2026, mas pode continuar por convenção coletiva que faça a média dos dois dias de descanso pelo mês. Confira a convenção da sua categoria."
+      },
+      {
+        "q": "Quantas horas tem a jornada na 6x1?",
+        "a": "Tipicamente 44 horas por semana. O limite normal é de 42 horas desde 16 de dezembro de 2026 e passa a 40 horas em 16 de dezembro de 2027."
+      }
+    ],
+    "questions": [
+      "escala-12x36-fim-da-6x1",
+      "jornada-42-horas"
+    ],
+    "related": [
+      "5x2",
+      "6x2",
+      "5x1"
+    ]
+  },
+  {
+    "slug": "6x2",
+    "name": "Escala 6x2",
+    "short": "6x2",
+    "unit": "days",
+    "cycle": [
+      {
+        "kind": "work",
+        "days": 6,
+        "hoursPerDay": 7.3333333333
+      },
+      {
+        "kind": "rest",
+        "days": 2
+      }
+    ],
+    "defaultStartTime": "08:00",
+    "breakMinutes": 0,
+    "cycleLabel": "6 dias de trabalho, 2 de folga",
+    "cycleDays": "8 dias (rodízio)",
+    "shiftsIn28": "20 a 22",
+    "typicalUse": "Lojas e fábricas com rodízio de folgas",
+    "tagline": "Seis dias de trabalho e dois de folga, em rodízio.",
+    "title": "Escala 6x2: calendário 2027 grátis para imprimir",
+    "metaDescription": "Monte sua escala 6x2 grátis: veja o rodízio das folgas e os dias de trabalho de 2027. Imprima, salve em PDF ou envie no WhatsApp.",
+    "h1": "Calendário da escala 6x2",
+    "ogTitle": "Escala 6x2 2027: monte seu calendário grátis",
+    "intro": "Na escala 6x2 você trabalha seis dias e folga dois, em um ciclo de oito dias. As folgas rodam pela semana, e o calendário mostra quais domingos e feriados você trabalha.",
+    "explanation": [
+      {
+        "h2": "Como funciona a escala 6x2",
+        "body": [
+          "O ciclo tem oito dias, então as folgas passam por todos os dias da semana. Em 28 dias são entre 20 e 22 dias de trabalho.",
+          "Como a semana tem sete dias e o ciclo oito, algumas semanas têm um dia de folga e outras, dois. O calendário sinaliza as semanas com menos de dois dias de descanso, conforme a regra em vigor desde 16 de dezembro de 2026."
+        ]
+      }
+    ],
+    "example": {
+      "date": "2027-01-04",
+      "time": "08:00",
+      "heading": "Exemplo: primeiro dia em 4 de janeiro de 2027",
+      "text": "Quem começa em 4 de janeiro trabalha de 4 a 9 e folga nos dias 10 e 11. A próxima rodada começa em 12 de janeiro."
+    },
+    "legalNotes": [
+      "Para caber nas regras, a jornada normal deve ficar em até 8 horas por dia e 42 horas por semana (40 a partir de 16 de dezembro de 2027), com dois dias de descanso por semana ou a média mensal prevista em convenção coletiva."
+    ],
+    "faq": [
+      {
+        "q": "Quantos dias a escala 6x2 trabalha por mês?",
+        "a": "Entre 20 e 22 dias em 28 dias, dependendo de onde a janela começa no ciclo."
+      }
+    ],
+    "questions": [
+      "jornada-42-horas"
+    ],
+    "related": [
+      "6x1",
+      "5x1",
+      "5x2"
+    ]
+  },
+  {
+    "slug": "5x1",
+    "name": "Escala 5x1",
+    "short": "5x1",
+    "unit": "days",
+    "cycle": [
+      {
+        "kind": "work",
+        "days": 5,
+        "hoursPerDay": 7.2
+      },
+      {
+        "kind": "rest",
+        "days": 1
+      }
+    ],
+    "defaultStartTime": "07:00",
+    "breakMinutes": 0,
+    "cycleLabel": "5 dias de trabalho, 1 de folga",
+    "cycleDays": "6 dias (rodízio)",
+    "shiftsIn28": "23 ou 24",
+    "typicalUse": "Algumas indústrias e transportes",
+    "tagline": "Cinco dias de trabalho e um de folga, em rodízio.",
+    "title": "Escala 5x1: calendário 2027 grátis para imprimir",
+    "metaDescription": "Monte sua escala 5x1 grátis: informe o primeiro dia e veja o rodízio de folgas de 2027. Imprima, salve em PDF ou envie no WhatsApp.",
+    "h1": "Calendário da escala 5x1",
+    "ogTitle": "Escala 5x1 2027: monte seu calendário grátis",
+    "intro": "Na escala 5x1 você trabalha cinco dias e folga um, em um ciclo de seis dias. A folga caminha pela semana, e o calendário mostra todos os dias de trabalho do ano.",
+    "explanation": [
+      {
+        "h2": "Como funciona a escala 5x1",
+        "body": [
+          "O ciclo tem seis dias, então a folga cai a cada vez em um dia diferente da semana. Em 28 dias são 23 ou 24 dias de trabalho.",
+          "Com 7h12 por dia, a média é de 42 horas por semana. Você pode alterar as horas por dia no formulário. Como há um dia de folga por ciclo, as semanas com menos de dois dias de descanso aparecem sinalizadas."
+        ]
+      }
+    ],
+    "example": {
+      "date": "2027-01-04",
+      "time": "07:00",
+      "heading": "Exemplo: primeiro dia em 4 de janeiro de 2027",
+      "text": "Quem começa em 4 de janeiro trabalha de 4 a 8, folga no dia 9 e recomeça no dia 10, um domingo."
+    },
+    "legalNotes": [
+      "A 5x1 depende de convenção ou acordo coletivo para cumprir o descanso semanal de dois dias. Confira o documento da sua categoria."
+    ],
+    "faq": [
+      {
+        "q": "Qual a diferença entre 5x1 e 6x1?",
+        "a": "Na 5x1 o ciclo é de seis dias, com uma folga a cada cinco dias de trabalho; na 6x1, o ciclo é de sete dias, com uma folga a cada seis."
+      }
+    ],
+    "questions": [
+      "jornada-42-horas"
+    ],
+    "related": [
+      "6x1",
+      "6x2",
+      "4x2"
+    ]
+  },
+  {
+    "slug": "4x2",
+    "name": "Escala 4x2",
+    "short": "4x2",
+    "unit": "days",
+    "cycle": [
+      {
+        "kind": "work",
+        "days": 4,
+        "hoursPerDay": 8
+      },
+      {
+        "kind": "rest",
+        "days": 2
+      }
+    ],
+    "defaultStartTime": "07:00",
+    "breakMinutes": 0,
+    "cycleLabel": "4 dias de trabalho, 2 de folga",
+    "cycleDays": "6 dias (rodízio)",
+    "shiftsIn28": "18 a 20",
+    "typicalUse": "Fábricas e call centers",
+    "tagline": "Quatro dias de trabalho e dois de folga.",
+    "title": "Escala 4x2: calendário 2027 grátis para imprimir",
+    "metaDescription": "Monte sua escala 4x2 grátis: informe o primeiro dia e veja trabalho e folga de 2027. Imprima, salve em PDF ou envie no WhatsApp.",
+    "h1": "Calendário da escala 4x2",
+    "ogTitle": "Escala 4x2 2027: monte seu calendário grátis",
+    "intro": "Na escala 4x2 você trabalha quatro dias e folga dois, em um ciclo de seis dias. Veja o ano inteiro com domingos e feriados marcados.",
+    "explanation": [
+      {
+        "h2": "Como funciona a escala 4x2",
+        "body": [
+          "São quatro dias de trabalho e dois de folga, e o ciclo de seis dias faz a folga caminhar pela semana. Em 28 dias são entre 18 e 20 dias de trabalho.",
+          "Com 8 horas por dia, a média é de 37,3 horas por semana, dentro dos limites de 42 e de 40 horas. Dias mais longos exigem acordo; você pode simular alterando as horas por dia."
+        ]
+      }
+    ],
+    "example": {
+      "date": "2027-01-04",
+      "time": "07:00",
+      "heading": "Exemplo: primeiro dia em 4 de janeiro de 2027",
+      "text": "Quem começa em 4 de janeiro trabalha de 4 a 7 e folga nos dias 8 e 9."
+    },
+    "legalNotes": [
+      "A 4x2 se encaixa nas novas regras desde que a jornada normal fique em até 8 horas por dia e dentro do limite semanal."
+    ],
+    "faq": [
+      {
+        "q": "A escala 4x2 respeita o limite de 40 horas?",
+        "a": "Com 8 horas por dia, sim: a média é de cerca de 37 horas por semana."
+      }
+    ],
+    "questions": [
+      "jornada-42-horas"
+    ],
+    "related": [
+      "4x3",
+      "5x2",
+      "5x1"
+    ]
+  },
+  {
+    "slug": "4x3",
+    "name": "Escala 4x3",
+    "short": "4x3",
+    "unit": "days",
+    "cycle": [
+      {
+        "kind": "work",
+        "days": 4,
+        "hoursPerDay": 8
+      },
+      {
+        "kind": "rest",
+        "days": 3
+      }
+    ],
+    "defaultStartTime": "08:00",
+    "breakMinutes": 0,
+    "cycleLabel": "4 dias de trabalho, 3 de folga",
+    "cycleDays": "7 dias",
+    "shiftsIn28": "16",
+    "typicalUse": "Empresas que testam a semana de 4 dias",
+    "tagline": "Semana de quatro dias, três de folga.",
+    "title": "Escala 4x3: calendário 2027 grátis para imprimir",
+    "metaDescription": "Monte sua escala 4x3 (semana de 4 dias) grátis: veja trabalho e folga de 2027. Imprima, salve em PDF ou envie no WhatsApp.",
+    "h1": "Calendário da escala 4x3",
+    "ogTitle": "Escala 4x3 2027: semana de 4 dias",
+    "intro": "Na escala 4x3 você trabalha quatro dias e folga três, em ciclo de sete dias: é a semana de quatro dias. Monte o calendário e veja os dias de trabalho de 2027.",
+    "explanation": [
+      {
+        "h2": "Como funciona a escala 4x3",
+        "body": [
+          "O ciclo coincide com a semana: quatro dias de trabalho e três de folga. Em 28 dias são 16 dias de trabalho.",
+          "Com 8 horas por dia são 32 horas por semana. Quem trabalha dias mais longos para chegar a 40 horas ultrapassa as 8 horas diárias da jornada normal, o que exige acordo. Altere as horas por dia no formulário para simular."
+        ]
+      }
+    ],
+    "example": {
+      "date": "2027-01-04",
+      "time": "08:00",
+      "heading": "Exemplo: primeiro dia na segunda-feira, 4 de janeiro de 2027",
+      "text": "Quem começa na segunda-feira trabalha de segunda a quinta e folga de sexta a domingo."
+    },
+    "legalNotes": [
+      "A semana de quatro dias cabe nos limites de 42 e 40 horas semanais, desde que a jornada diária respeite o limite legal ou haja acordo para dias mais longos. Confira o documento da sua categoria."
+    ],
+    "faq": [
+      {
+        "q": "A escala 4x3 é permitida?",
+        "a": "Sim, desde que as horas semanais fiquem dentro do limite (42 horas e depois 40 horas) e a jornada diária respeite as 8 horas normais, salvo acordo."
+      }
+    ],
+    "questions": [
+      "jornada-42-horas"
+    ],
+    "related": [
+      "4x2",
+      "5x2",
+      "6x1"
+    ]
+  }
+]

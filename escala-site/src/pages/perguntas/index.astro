@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { questions, patterns } from '../../lib/site-data';
+const title = 'Perguntas sobre escala 12x36 e jornada de trabalho';
+const description = 'Respostas curtas sobre a escala 12x36, a jornada de 42 horas, o fim da 6x1, feriados e adicional noturno, cada uma com o calendário para montar.';
+---
+<Base title={title} description={description} path="/perguntas/" crumbs={[{ name: 'Perguntas', path: '/perguntas/' }]}>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Perguntas e respostas</p>
+      <h1>Perguntas sobre escala de trabalho</h1>
+      <p class="lead">Cada página responde a uma dúvida nas primeiras linhas e traz o calendário para você montar a sua escala em seguida.</p>
+    </header>
+    <ul class="posts">
+      {questions.map((q) => (
+        <li><a class="post-row" href={`/perguntas/${q.slug}/`}><span class="chip">{q.legal ? 'Direitos' : 'Escalas'}</span><h2 style="font-size:1.18rem;margin:.2rem 0 .3rem">{q.title}</h2><p>{q.shortAnswer}</p></a></li>
+      ))}
+    </ul>
+    <AdSlot slot="middle" />
+    <h2>Calendários por escala</h2>
+    <ul class="tabs-row">{patterns.map((p) => <li><a href={`/escala/${p.slug}/`}>{p.name}</a></li>)}</ul>
+  </div>
+</Base>

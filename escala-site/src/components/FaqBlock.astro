@@ -1,0 +1,16 @@
+---
+import type { FaqItem } from '../lib/site-data';
+interface Props { items: FaqItem[]; heading?: string }
+const { items, heading = 'Perguntas frequentes' } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">{heading}</h2>
+    {items.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </section>
+)}

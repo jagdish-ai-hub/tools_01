@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { CATEGORIES, allPosts, dateBr } from '../../lib/blog';
+const posts = await allPosts();
+const title = 'Blog: escalas, direitos e rotina de quem faz plantão';
+const description = 'Artigos sobre escala 12x36, 24x48, 5x2 e 6x1, jornada de 42 e 40 horas, adicional noturno, feriados de 2027 e rotina de quem trabalha em plantão.';
+---
+<Base title={title} description={description} path="/blog/" crumbs={[{ name: 'Blog', path: '/blog/' }]}>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Blog</p>
+      <h1>Escalas, direitos e rotina</h1>
+      <p class="lead">Guias curtos para quem trabalha em escala, do mais recente ao mais antigo.</p>
+    </header>
+    <ul class="tabs-row" aria-label="Categorias">
+      <li><a href="/blog/" aria-current="page">Tudo</a></li>
+      {Object.entries(CATEGORIES).map(([slug, c]) => <li><a href={`/blog/categoria/${slug}/`}>{c.name}</a></li>)}
+    </ul>
+    <ul class="posts">
+      {posts.map((p, i) => (
+        <>
+          <li>
+            <a class="post-row" href={`/blog/${p.id}/`}>
+              <span class={`chip chip-${p.data.category}`}>{CATEGORIES[p.data.category].name}</span>
+              <h2 style="font-size:1.2rem;margin:.25rem 0 .3rem">{p.data.title}</h2>
+              <p>{p.data.description}</p>
+              <p class="meta" style="margin-top:.4rem">{dateBr(p.data.published)}</p>
+            </a>
+          </li>
+          {i === 5 && <li><AdSlot slot="middle" /></li>}
+        </>
+      ))}
+    </ul>
+  </div>
+</Base>

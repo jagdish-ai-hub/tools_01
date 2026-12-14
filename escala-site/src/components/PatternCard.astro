@@ -1,0 +1,16 @@
+---
+import { generateSchedule } from '../lib/engine';
+import { dayKind } from '../lib/render';
+import type { PatternData } from '../lib/site-data';
+import { addDays } from '../lib/dates';
+interface Props { pattern: PatternData }
+const { pattern } = Astro.props;
+const days = generateSchedule(pattern, pattern.example.date, pattern.example.time, pattern.example.date, addDays(pattern.example.date, 13));
+---
+<a class="pcard" href={`/escala/${pattern.slug}/`}>
+  <h3>{pattern.name}</h3>
+  <span class="cyc">{pattern.cycleLabel}</span>
+  <span class="strip" aria-hidden="true">{days.map((d) => <i class={`k-${dayKind(d)}`}></i>)}</span>
+  <p>{pattern.tagline}</p>
+  <p class="use">{pattern.typicalUse}</p>
+</a>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { siteData } from '../lib/site-data';
+const title = 'Termos de uso';
+const description = 'Termos de uso do Guia da Escala: o conteúdo é informativo, não substitui orientação jurídica e o uso dos calendários é por sua conta e risco.';
+---
+<Base title={title} description={description} path="/termos/" crumbs={[{ name: 'Termos de uso', path: '/termos/' }]}>
+  <div class="wrap">
+    <header class="hero"><h1>Termos de uso</h1></header>
+    <article class="prose">
+      <p>Ao usar o Guia da Escala, você concorda com estes termos.</p>
+      <h2>Conteúdo informativo</h2>
+      <p>Os calendários, textos e artigos têm caráter informativo e geral. {siteData.disclaimer} Não substituem orientação de advogado, do sindicato ou do RH, e não criam relação de consultoria.</p>
+      <h2>Possíveis erros</h2>
+      <p>Fazemos o possível para manter as regras de jornada, os feriados e as datas atualizados, mas podem existir erros ou atrasos, principalmente porque a legislação mudou em 2026 e muda de novo em 2027. Confira sempre o documento oficial e o acordo da sua categoria antes de tomar decisões.</p>
+      <h2>Uso do site</h2>
+      <p>O site é gratuito para uso pessoal. Você pode imprimir, salvar e compartilhar os calendários que gerar. Não é permitido usar o site de forma que prejudique o funcionamento do serviço.</p>
+      <h2>Links externos</h2>
+      <p>Indicamos fontes oficiais e de notícias. Não nos responsabilizamos pelo conteúdo de sites de terceiros.</p>
+      <h2>Alterações</h2>
+      <p>Podemos atualizar estes termos. A data da última revisão fica no fim desta página.</p>
+      <p class="muted">Última atualização: 14 de dezembro de 2026.</p>
+    </article>
+  </div>
+</Base>

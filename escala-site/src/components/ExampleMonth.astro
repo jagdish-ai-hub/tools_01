@@ -1,0 +1,20 @@
+---
+import '../styles/tool.css';
+import { generateSchedule, monthlySummary } from '../lib/engine';
+import { endOfWeek, longDate, monthEnd, monthStart, startOfWeek, MONTHS_PT } from '../lib/dates';
+import { renderLegend, renderMonth } from '../lib/render';
+import { allHolidays, limitsData, type PatternData } from '../lib/site-data';
+interface Props { pattern: PatternData }
+const { pattern } = Astro.props;
+const [y, m] = [Number(pattern.example.date.slice(0, 4)), Number(pattern.example.date.slice(5, 7))];
+const days = generateSchedule(pattern, pattern.example.date, pattern.example.time, startOfWeek(monthStart(y, m)), endOfWeek(monthEnd(y, m)), allHolidays);
+const s = monthlySummary(days, y, m, { limits: limitsData });
+const html = renderMonth({ year: y, month: m, days, caption: `${pattern.name}, ${MONTHS_PT[m - 1]} de ${y}` });
+---
+<section class="example-box" aria-labelledby="exemplo">
+  <h2 id="exemplo">{pattern.example.heading}</h2>
+  <p>{pattern.example.text}</p>
+  <div class="cal-wrap" set:html={html}></div>
+  <Fragment set:html={renderLegend()} />
+  <p class="muted">Neste exemplo: <strong>{s.shifts} {s.shifts === 1 ? 'dia' : 'dias'} de trabalho</strong> em {MONTHS_PT[m - 1]} de {y}, {s.sundaysWorked} {s.sundaysWorked === 1 ? 'domingo trabalhado' : 'domingos trabalhados'}, {s.holidaysWorked} {s.holidaysWorked === 1 ? 'feriado nacional trabalhado' : 'feriados nacionais trabalhados'}. Primeiro dia: {longDate(pattern.example.date)}.</p>
+</section>

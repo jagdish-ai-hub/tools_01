@@ -1,0 +1,68 @@
+---
+---
+<section class="aside-box night-calc" id="calculadora" aria-labelledby="calc-t">
+  <h2 id="calc-t">Calculadora de adicional noturno</h2>
+  <form id="night-form" class="calc-form" novalidate>
+    <div class="row">
+      <label class="field"><span>Início do plantão</span><input type="time" name="ini" value="19:00" required /></label>
+      <label class="field"><span>Fim do plantão</span><input type="time" name="fim" value="07:00" required /></label>
+    </div>
+    <label class="field"><span>Valor da hora normal (R$, opcional)</span><input type="number" name="valor" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 20,00" /></label>
+    <label class="check"><input type="checkbox" name="ext" checked /> Contar horas após 05h (prorrogação, Súmula 60)</label>
+  </form>
+  <dl class="kv calc-out" id="night-out" aria-live="polite">
+    <dt>Horas no relógio entre 22h e 5h</dt><dd data-out="clock">7h00</dd>
+    <dt>Horas noturnas reduzidas (÷ 52,5)</dt><dd data-out="reduced">8h00</dd>
+    <dt>Horas pagas a mais pela redução</dt><dd data-out="gain">1h00</dd>
+  </dl>
+  <dl class="kv calc-out" id="night-money" hidden>
+    <dt>Valor da hora a mais</dt><dd data-out="gainMoney"></dd>
+    <dt>Adicional mínimo de 20%</dt><dd data-out="adicional"></dd>
+    <dt>Acréscimo estimado por plantão</dt><dd data-out="total"></dd>
+  </dl>
+  <p class="muted" style="font-size:.88rem;margin:0">Estimativa para o trabalhador urbano (CLT, art. 73). O valor real depende do contrato e do acordo coletivo.</p>
+</section>
+<style>
+  .calc-form { display: grid; gap: 0.7rem; margin-bottom: 1rem; }
+  .calc-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  .calc-out dd { font-family: var(--font-display); font-size: 1.25rem; }
+  .night-calc { margin-block: 1.5rem; max-width: 36rem; }
+</style>
+<script>
+  import { nightHours, formatHours } from '../lib/hours';
+  import { toMinutes } from '../lib/dates';
+  const form = document.getElementById('night-form') as HTMLFormElement | null;
+  if (form) {
+    const root = document.getElementById('calculadora')!;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const money = document.getElementById('night-money')!;
+    const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const calc = () => {
+      const ini = (form.elements.namedItem('ini') as HTMLInputElement).value;
+      const fim = (form.elements.namedItem('fim') as HTMLInputElement).value;
+      const valor = Number((form.elements.namedItem('valor') as HTMLInputElement).value);
+      const ext = (form.elements.namedItem('ext') as HTMLInputElement).checked;
+      if (!/^\d\d:\d\d$/.test(ini) || !/^\d\d:\d\d$/.test(fim)) return;
+      const start = toMinutes('2027-03-01', ini);
+      let end = toMinutes('2027-03-01', fim);
+      if (end <= start) end += 1440; // the shift ends the next day
+      const n = nightHours(start, end);
+      const clock = ext ? n.extendedClockMinutes : n.clockMinutes;
+      const reduced = ext ? n.extendedReducedHours : n.reducedHours;
+      out('clock').textContent = formatHours(clock / 60);
+      out('reduced').textContent = formatHours(reduced);
+      out('gain').textContent = formatHours(reduced - clock / 60);
+      if (valor > 0) {
+        const gain = (reduced - clock / 60) * valor;
+        const add = reduced * valor * 0.2;
+        out('gainMoney').textContent = brl(gain);
+        out('adicional').textContent = brl(add);
+        out('total').textContent = brl(gain + add);
+        money.hidden = false;
+      } else money.hidden = true;
+    };
+    form.addEventListener('input', calc);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    calc();
+  }
+</script>

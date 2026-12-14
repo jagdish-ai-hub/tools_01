@@ -1,0 +1,69 @@
+---
+import Base from './Base.astro';
+import ToolCta from '../components/ToolCta.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
+import LegalBanner from '../components/LegalBanner.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import { CATEGORIES, allPosts, dateBr, isoDay, type Post } from '../lib/blog';
+import { absoluteUrl, getPattern, siteData } from '../lib/site-data';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const d = post.data;
+const path = `/blog/${post.id}/`;
+const tool = getPattern(d.tool);
+const all = await allPosts();
+const sameTool = all.filter((p) => p.id !== post.id && (p.data.tool === d.tool || d.related.includes(p.data.tool) || p.data.category === d.category));
+const related = [...sameTool].sort((a, b) => Number(b.data.tool === d.tool) - Number(a.data.tool === d.tool)).slice(0, 3);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.title,
+    description: d.description,
+    inLanguage: 'pt-BR',
+    datePublished: isoDay(d.published),
+    dateModified: isoDay(d.updated),
+    mainEntityOfPage: absoluteUrl(path),
+    image: absoluteUrl(`/og/${d.tool}.png`),
+    author: { '@type': 'Organization', name: siteData.author.name, url: siteData.url },
+    publisher: { '@type': 'Organization', name: siteData.name, url: siteData.url, logo: { '@type': 'ImageObject', url: absoluteUrl('/favicon.svg') } },
+  },
+];
+const cat = CATEGORIES[d.category];
+---
+<Base
+  title={d.title}
+  description={d.description}
+  path={path}
+  ogImage={`/og/${d.tool}.png`}
+  ogType="article"
+  published={isoDay(d.published)}
+  modified={isoDay(d.updated)}
+  crumbs={[{ name: 'Blog', path: '/blog/' }, { name: cat.name, path: `/blog/categoria/${d.category}/` }, { name: d.title, path }]}
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <header class="hero" style="padding-bottom:.4rem">
+      <p class="eyebrow"><a href={`/blog/categoria/${d.category}/`} style="text-decoration:none">{cat.name}</a></p>
+      <h1 style="max-width:24ch">{d.title}</h1>
+      <p class="meta">Publicado em {dateBr(d.published)}{d.updated.getTime() !== d.published.getTime() && ` · Atualizado em ${dateBr(d.updated)}`}{d.legalCheck && ` · Última checagem legal: ${dateBr(d.legalCheck)}`}</p>
+    </header>
+
+    <div class="prose">
+      <ToolCta pattern={d.tool} heading="Monte sua escala" text={`Veja o calendário da ${tool.name.toLowerCase()} com o seu primeiro dia de trabalho: folgas, feriados e horas noturnas, para imprimir ou enviar no WhatsApp.`} />
+      {d.category === 'direitos' && <LegalBanner checked={d.legalCheck ? isoDay(d.legalCheck) : undefined} />}
+      <AdSlot slot="top" />
+      <slot />
+      <ToolCta pattern={d.tool} heading="Gere o calendário da sua escala" />
+      <aside class="author">
+        <div class="av" aria-hidden="true">GE</div>
+        <p><strong>{siteData.author.name}</strong><br />{siteData.author.bio}</p>
+      </aside>
+      <Disclaimer />
+    </div>
+    <AdSlot slot="bottom" />
+    <RelatedPosts posts={related} heading="Leia também" />
+  </div>
+</Base>

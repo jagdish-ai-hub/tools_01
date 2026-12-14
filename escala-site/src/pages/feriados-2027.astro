@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import PatternCard from '../components/PatternCard.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { allPosts } from '../lib/blog';
+import RelatedPosts from '../components/RelatedPosts.astro';
+import { holidaysByYear, holidaysSource, patterns } from '../lib/site-data';
+import { longDate, weekday, WEEKDAYS_PT } from '../lib/dates';
+
+const list = holidaysByYear[2027];
+const national = list.filter((h) => h.type === 'nacional');
+const optional = list.filter((h) => h.type !== 'nacional');
+const weekend = national.filter((h) => [0, 6].includes(weekday(h.date))).length;
+const posts = (await allPosts()).filter((p) => p.data.category === 'calendarios').slice(0, 3);
+const faq = [
+  { q: 'Quantos feriados nacionais tem 2027?', a: `São ${national.length} feriados nacionais em 2027, e ${weekend} deles caem em fim de semana. Carnaval e Corpus Christi são pontos facultativos no âmbito federal, mas muitos estados e cidades os adotam como feriado.` },
+  { q: 'Os feriados estaduais e municipais aparecem aqui?', a: 'Não. Feriados estaduais e municipais variam por cidade e serão adicionados depois, com um seletor de estado na ferramenta. Confira o calendário da sua cidade.' },
+  { q: 'Em dia de feriado quem trabalha em escala recebe mais?', a: 'Depende da escala e do acordo da categoria. Veja o texto sobre escala 12x36 e feriado e confira a sua convenção coletiva.' },
+];
+const title = 'Feriados 2027: lista completa e dias da semana';
+const description = 'Feriados nacionais de 2027 com o dia da semana, pontos facultativos e links para ver em quais feriados a sua escala trabalha.';
+---
+<Base
+  title={title}
+  description={description}
+  path="/feriados-2027/"
+  crumbs={[{ name: 'Feriados 2027', path: '/feriados-2027/' }]}
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}
+>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Calendário</p>
+      <h1>Feriados 2027</h1>
+      <p class="lead">O Brasil tem {national.length} feriados nacionais em 2027. Carnaval e Corpus Christi são apenas pontos facultativos no âmbito federal, embora muitos estados e cidades os tornem feriado.</p>
+    </header>
+
+    <div class="notice" role="note">
+      <strong>Datas calculadas, ainda não oficiais</strong>
+      <p>A lista oficial do governo para 2027 ainda não tinha sido publicada em 14 de dezembro de 2026. As datas seguem o conjunto de feriados da lista de 2026 (Portaria MGI 11.460/2025), com os dias de 2027 calculados; a Páscoa de 2027 é em 28 de março. Vamos conferir com a lista oficial quando sair, normalmente no fim de dezembro.</p>
+    </div>
+
+    <div class="prose">
+      <h2>Feriados nacionais de 2027</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="sr-only">Feriados nacionais de 2027</caption>
+          <thead><tr><th scope="col">Data</th><th scope="col">Dia da semana</th><th scope="col">Feriado</th></tr></thead>
+          <tbody>
+            {national.map((h) => <tr><td>{longDate(h.date)}</td><td>{WEEKDAYS_PT[weekday(h.date)]}</td><td>{h.name}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Pontos facultativos</h2>
+      <p>Pontos facultativos são dias em que o expediente é opcional. Na iniciativa privada, só valem se a empresa ou a convenção coletiva os adotar.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <caption class="sr-only">Pontos facultativos de 2027</caption>
+          <thead><tr><th scope="col">Data</th><th scope="col">Dia da semana</th><th scope="col">Ponto facultativo</th></tr></thead>
+          <tbody>
+            {optional.map((h) => <tr><td>{longDate(h.date)}</td><td>{WEEKDAYS_PT[weekday(h.date)]}</td><td>{h.name}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">A lista federal também tem alguns dias facultativos que valem só para servidores federais (dias de ponte e o Dia do Servidor Público, 28 de outubro). Eles ficam de fora desta página, que é para trabalhadores do setor privado.</p>
+      <p class="muted">Fonte da lista: {holidaysSource[2027]}.</p>
+
+      <h2>Estados e cidades</h2>
+      <p>Feriados estaduais (por exemplo, 9 de julho em São Paulo e 20 de setembro no Rio Grande do Sul) e municipais variam e não estão nesta lista. Eles serão adicionados em uma próxima versão, com um seletor de estado.</p>
+    </div>
+
+    <section aria-labelledby="ver">
+      <h2 id="ver">Veja em quais feriados a sua escala trabalha</h2>
+      <p class="muted" style="max-width:42rem">Abra o calendário da sua escala, informe o primeiro dia de trabalho e os feriados nacionais aparecem marcados em cada dia.</p>
+      <ul class="cards cols-3">{patterns.slice(0, 6).map((p) => <li><PatternCard pattern={p} /></li>)}</ul>
+    </section>
+    <AdSlot slot="middle" />
+    <RelatedPosts posts={posts} heading="Artigos sobre feriados e calendários" />
+    <div class="prose"><FaqBlock items={faq} /></div>
+  </div>
+</Base>

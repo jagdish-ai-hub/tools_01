@@ -1,0 +1,109 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ShiftTool from '../../../components/ShiftTool.astro';
+import ExampleMonth from '../../../components/ExampleMonth.astro';
+import FaqBlock from '../../../components/FaqBlock.astro';
+import PatternCard from '../../../components/PatternCard.astro';
+import RelatedPosts from '../../../components/RelatedPosts.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import LegalBanner from '../../../components/LegalBanner.astro';
+import { allPosts, postsForPattern } from '../../../lib/blog';
+import { absoluteUrl, getPattern, getQuestion, patterns, siteData } from '../../../lib/site-data';
+
+export function getStaticPaths() {
+  return patterns.map((p) => ({ params: { pattern: p.slug } }));
+}
+const p = getPattern(Astro.params.pattern!);
+const path = `/escala/${p.slug}/`;
+const posts = postsForPattern(await allPosts(), p.slug).slice(0, 3);
+const questions = p.questions.map(getQuestion);
+const related = p.related.map(getPattern);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `Gerador de ${p.name.toLowerCase()}`,
+    url: absoluteUrl(path),
+    description: p.metaDescription,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Qualquer',
+    inLanguage: 'pt-BR',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base
+  title={p.title}
+  description={p.metaDescription}
+  path={path}
+  ogImage={`/og/${p.slug}.png`}
+  ogTitle={p.ogTitle}
+  crumbs={[{ name: 'Escalas', path: '/#escalas' }, { name: p.name, path }]}
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Escala de trabalho</p>
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.intro}</p>
+    </header>
+
+    <ShiftTool pattern={p.slug} />
+    <AdSlot slot="top" />
+
+    <div class="two-col">
+      <article class="prose">
+        {p.explanation.map((s) => (
+          <>
+            <h2>{s.h2}</h2>
+            {s.body.map((t) => <p>{t}</p>)}
+          </>
+        ))}
+
+        <ExampleMonth pattern={p} />
+
+        <h2>O que dizem as regras</h2>
+        <LegalBanner checked={siteData.lastLegalCheck} />
+        <ul>{p.legalNotes.map((n) => <li>{n}</li>)}</ul>
+        <AdSlot slot="middle" />
+        <FaqBlock items={p.faq} />
+      </article>
+
+      <aside class="side">
+        <div class="aside-box">
+          <h2>Ficha da {p.name.toLowerCase()}</h2>
+          <dl class="kv">
+            <dt>Ciclo</dt><dd>{p.cycleLabel}</dd>
+            <dt>Duração</dt><dd>{p.cycleDays}</dd>
+            <dt>Em 28 dias</dt><dd>{p.shiftsIn28} {p.unit === 'hours' ? 'plantões' : 'dias de trabalho'}</dd>
+            <dt>Uso comum</dt><dd>{p.typicalUse}</dd>
+          </dl>
+          <ul>
+            {siteData.years.map((y) => <li><a href={`/escala/${p.slug}/${y}/`}>Calendário {p.short} {y} para imprimir</a></li>)}
+            <li><a href="/feriados-2027/">Feriados de 2027</a></li>
+          </ul>
+        </div>
+        {questions.length > 0 && (
+          <div class="aside-box" style="margin-top:1rem">
+            <h2>Perguntas sobre esta escala</h2>
+            <ul>{questions.map((q) => <li><a href={`/perguntas/${q.slug}/`}>{q.title}</a></li>)}</ul>
+          </div>
+        )}
+      </aside>
+    </div>
+
+    <section aria-labelledby="outras">
+      <h2 id="outras">Outras escalas</h2>
+      <ul class="cards cols-3">{related.map((r) => <li><PatternCard pattern={r} /></li>)}</ul>
+    </section>
+
+    <RelatedPosts posts={posts} heading="Artigos sobre esta escala" />
+    <AdSlot slot="bottom" />
+  </div>
+</Base>

@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+import { icons } from '../lib/icons';
+import { patterns, siteData } from '../lib/site-data';
+interface Props { path: string }
+const { path } = Astro.props;
+const here = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) ? 'page' : undefined);
+const links = [
+  { href: '/perguntas/', label: 'Perguntas' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/feriados-2027/', label: 'Feriados 2027' },
+];
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${siteData.name}, página inicial`}><Logo /> {siteData.name}</a>
+
+    <nav class="nav-desktop" aria-label="Principal">
+      <ul>
+        <li class="dd">
+          <button type="button" aria-haspopup="true" aria-current={here('/escala/')}>Escalas <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="dd-panel">
+            {patterns.map((p) => (<a href={`/escala/${p.slug}/`} aria-current={here(`/escala/${p.slug}/`)}><span>{p.name}</span><small>{p.cycleLabel.split(',')[0]}</small></a>))}
+          </div>
+        </li>
+        {links.map((l) => (<li><a href={l.href} aria-current={here(l.href)}>{l.label}</a></li>))}
+      </ul>
+    </nav>
+
+    <details class="menu-m">
+      <summary aria-label="Menu de navegação"><span class="ico-open" set:html={icons.menu}></span><span class="ico-close" set:html={icons.close}></span> Menu</summary>
+      <nav class="menu-panel" aria-label="Principal (celular)">
+        <h2>Escolha sua escala</h2>
+        <ul class="menu-grid">
+          {patterns.map((p) => (<li><a href={`/escala/${p.slug}/`}>{p.short}<small>{p.cycleLabel.split(',')[0]}</small></a></li>))}
+        </ul>
+        <h2>Guias</h2>
+        <ul class="menu-links">
+          {links.map((l) => (<li><a href={l.href}>{l.label}<span set:html={icons.arrow}></span></a></li>))}
+          <li><a href="/sobre/">Sobre o site<span set:html={icons.arrow}></span></a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

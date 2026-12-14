@@ -1,0 +1,12 @@
+---
+import { icons } from '../lib/icons';
+import { getPattern } from '../lib/site-data';
+interface Props { pattern: string; heading?: string; text?: string }
+const { pattern, heading = 'Monte sua escala', text } = Astro.props;
+const p = getPattern(pattern);
+---
+<aside class="cta no-print" aria-label={heading}>
+  <h2>{heading}</h2>
+  <p>{text ?? `Escolha o primeiro dia de trabalho e veja o calendário da ${p.name.toLowerCase()} com folgas, feriados e horas noturnas.`}</p>
+  <a class="btn" href={`/escala/${p.slug}/#ferramenta`}>Abrir o calendário {p.short} <span set:html={icons.arrow}></span></a>
+</aside>

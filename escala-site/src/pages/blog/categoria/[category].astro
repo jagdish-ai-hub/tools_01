@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { CATEGORIES, allPosts, dateBr, type CategorySlug } from '../../../lib/blog';
+
+export function getStaticPaths() {
+  return Object.keys(CATEGORIES).map((category) => ({ params: { category } }));
+}
+const slug = Astro.params.category as CategorySlug;
+const cat = CATEGORIES[slug];
+const posts = (await allPosts()).filter((p) => p.data.category === slug);
+const path = `/blog/categoria/${slug}/`;
+const title = `Blog de ${cat.name.toLowerCase()}: artigos e guias`;
+const description = cat.description.length > 154 ? cat.description.slice(0, 151) + '...' : cat.description;
+---
+<Base title={title} description={description} path={path} crumbs={[{ name: 'Blog', path: '/blog/' }, { name: cat.name, path }]}>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Categoria</p>
+      <h1>{cat.name}</h1>
+      <p class="lead">{cat.description}</p>
+    </header>
+    <ul class="tabs-row" aria-label="Categorias">
+      <li><a href="/blog/">Tudo</a></li>
+      {Object.entries(CATEGORIES).map(([s, c]) => <li><a href={`/blog/categoria/${s}/`} aria-current={s === slug ? 'page' : undefined}>{c.name}</a></li>)}
+    </ul>
+    <ul class="posts">
+      {posts.map((p) => (
+        <li><a class="post-row" href={`/blog/${p.id}/`}><h2 style="font-size:1.2rem;margin:0 0 .3rem">{p.data.title}</h2><p>{p.data.description}</p><p class="meta" style="margin-top:.4rem">{dateBr(p.data.published)}</p></a></li>
+      ))}
+    </ul>
+  </div>
+</Base>

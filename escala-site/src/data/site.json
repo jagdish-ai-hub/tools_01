@@ -1,0 +1,29 @@
+{
+  "name": "Guia da Escala",
+  "url": "https://guiadaescala.online",
+  "domain": "guiadaescala.online",
+  "tagline": "Gerador de escala de trabalho grátis",
+  "locale": "pt_BR",
+  "years": [2027],
+  "lastLegalCheck": "2026-12-14",
+  "disclaimer": "Informação geral. Confira o acordo ou convenção coletiva da sua categoria e, em caso de dúvida, o RH ou o sindicato.",
+  "legalBanner": {
+    "title": "Conteúdo jurídico não verificado por advogado",
+    "text": "Este texto foi compilado a partir de fontes públicas (Constituição, CLT, súmulas do TST e notícias oficiais) e não foi revisado por um advogado. Pode estar desatualizado. Use como orientação geral e confira o acordo ou convenção coletiva da sua categoria."
+  },
+  "nightFootnote": "A hora noturna urbana (22h às 5h) tem 52 minutos e 30 segundos e rende, no mínimo, 20% a mais (CLT, art. 73): 7 horas no relógio equivalem a 8 horas noturnas. O trabalho rural segue outros horários. Quando o plantão começa à noite, o TST (Súmula 60) também aplica o adicional às horas depois das 5h, o que o botão \"Contar horas após 05h\" simula. Em acordos de 12x36 essa prorrogação pode ser tratada de outra forma (CLT, art. 59-A). Confira o seu acordo.",
+  "author": {
+    "name": "Equipe Guia da Escala",
+    "bio": "O Guia da Escala é um projeto independente que explica escalas de trabalho e jornada em linguagem simples. Não somos escritório de advocacia nem sindicato."
+  },
+  "contact": { "email": "contato@guiadaescala.online" },
+  "adsense": {
+    "client": "",
+    "slots": { "top": "", "middle": "", "bottom": "" },
+    "heights": { "top": 120, "middle": 280, "bottom": 280 }
+  },
+  "pageSources": {
+    "planalto": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
+    "clt59a": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
+  }
+}

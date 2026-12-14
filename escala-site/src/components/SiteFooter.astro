@@ -1,0 +1,41 @@
+---
+import Logo from './Logo.astro';
+import { patterns, siteData } from '../lib/site-data';
+---
+<div class="band" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div class="about">
+        <a class="brand" href="/"><Logo /> {siteData.name}</a>
+        <p>Calendários de escala de trabalho grátis para quem faz plantão: 12x36, 24x48, 5x2, 6x1 e outras. Imprima, salve em PDF, exporte para o celular ou envie no WhatsApp.</p>
+      </div>
+      <div>
+        <h2>Escalas</h2>
+        <ul>{patterns.slice(0, 6).map((p) => (<li><a href={`/escala/${p.slug}/`}>{p.name}</a></li>))}</ul>
+      </div>
+      <div>
+        <h2>Conteúdo</h2>
+        <ul>
+          <li><a href="/perguntas/">Perguntas e respostas</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/feriados-2027/">Feriados 2027</a></li>
+          <li><a href="/escala/12x36/2027/">Calendário 12x36 2027</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/sobre/">Sobre</a></li>
+          <li><a href="/contato/">Contato</a></li>
+          <li><a href="/privacidade/">Privacidade</a></li>
+          <li><a href="/termos/">Termos de uso</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>{siteData.disclaimer}</p>
+      <p>© 2026 {siteData.name}. Este site não é escritório de advocacia, sindicato nem órgão público.</p>
+    </div>
+  </div>
+</footer>

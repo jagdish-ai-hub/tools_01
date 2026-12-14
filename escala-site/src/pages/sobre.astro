@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { siteData } from '../lib/site-data';
+const title = 'Sobre o Guia da Escala';
+const description = 'Quem somos, o que o Guia da Escala faz e o que ele não é: calendários de escala de trabalho grátis e explicações em linguagem simples.';
+---
+<Base title={title} description={description} path="/sobre/" crumbs={[{ name: 'Sobre', path: '/sobre/' }]}>
+  <div class="wrap">
+    <header class="hero"><h1>Sobre o Guia da Escala</h1></header>
+    <article class="prose">
+      <p>O Guia da Escala é um site gratuito para quem trabalha em escala: hospitais, segurança, portaria, indústria, comércio. A ideia é simples: você escolhe a escala (12x36, 24x48, 5x2, 6x1 e outras), informa o primeiro dia de trabalho e vê o ano inteiro, com folgas, domingos, feriados e horas noturnas.</p>
+      <h2>O que oferecemos</h2>
+      <ul>
+        <li>Calendário mensal e anual de cada escala, para imprimir, salvar em PDF, exportar para a agenda (.ics) e compartilhar no WhatsApp.</li>
+        <li>Respostas curtas às dúvidas mais comuns sobre escala e jornada de trabalho.</li>
+        <li>Artigos sobre escalas, direitos, feriados e rotina de quem faz plantão.</li>
+      </ul>
+      <h2>O que não somos</h2>
+      <p>Não somos escritório de advocacia, sindicato nem órgão público. Os textos sobre direitos são informação geral, compilada de fontes públicas e não revisada por advogado, e podem ficar desatualizados. {siteData.disclaimer}</p>
+      <h2>Como o site funciona</h2>
+      <p>Todos os cálculos acontecem no seu navegador. Não há cadastro, e as datas e nomes que você digita não são enviados para nenhum servidor nosso. Saiba mais na <a href="/privacidade/">política de privacidade</a>.</p>
+      <h2>Fale com a gente</h2>
+      <p>Encontrou um erro, uma data errada ou quer sugerir uma escala? Escreva pela página de <a href="/contato/">contato</a>.</p>
+    </article>
+  </div>
+</Base>

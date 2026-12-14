@@ -1,0 +1,126 @@
+---
+import '../styles/tool.css';
+import Disclaimer from './Disclaimer.astro';
+import { icons } from '../lib/icons';
+import { toolData } from '../lib/site-data';
+import { buildViews, defaultHoursPerDay, findPattern, initialState } from '../lib/view';
+
+interface Props {
+  /** Pattern slug the tool starts with. */
+  pattern: string;
+  heading?: string;
+  /** Which tab is open first. */
+  startView?: 'mes' | 'ano';
+}
+const { pattern, heading = 'Monte sua escala', startView = 'mes' } = Astro.props;
+const data = toolData();
+const state = { ...initialState(data, pattern), view: startView };
+const views = buildViews(state, data);
+const sp = findPattern(data, pattern);
+const dh = defaultHoursPerDay(sp);
+---
+<section class="tool" id="ferramenta" aria-labelledby="tool-title" data-default-pattern={pattern} data-start-view={startView}>
+  <script type="application/json" id="tool-data" set:html={JSON.stringify(data)} />
+  <div class="tool-layout">
+    <div class="tool-form-col">
+      <form class="tool-form" id="tool-form" novalidate autocomplete="off">
+        <h2 id="tool-title">{heading}</h2>
+        <label class="field">
+          <span>Escala</span>
+          <select name="escala">
+            {data.patterns.map((p) => <option value={p.slug} selected={p.slug === pattern}>{p.name} · {p.cycleLabel.split(',')[0]}</option>)}
+          </select>
+        </label>
+        <p class="cycle-info" id="cycle-info">{views.cycleInfo}</p>
+        <div class="row">
+          <label class="field">
+            <span>Primeiro dia de trabalho</span>
+            <input type="date" name="inicio" value={state.inicio} min="2025-01-01" max="2029-12-31" required />
+          </label>
+          <label class="field">
+            <span>Hora de início</span>
+            <input type="time" name="hora" value={state.hora} required />
+          </label>
+        </div>
+        <label class="field" id="horas-field" hidden={sp.unit !== 'days'}>
+          <span>Horas por dia</span>
+          <input type="number" name="horas" min="1" max="12" step="0.1" value={dh ? String(Math.round(dh * 100) / 100) : ''} inputmode="decimal" />
+          <small id="horas-hint"></small>
+        </label>
+        <details id="more">
+          <summary>Mais opções</summary>
+          <div>
+        <label class="field">
+          <span>Nome ou função (opcional)</span>
+          <input type="text" name="nome" maxlength="40" placeholder="Ex.: Maria, técnica de enfermagem" />
+        </label>
+        <details id="compare" class="sub">
+          <summary>Comparar com outra escala (casal ou equipe)</summary>
+          <div>
+            <label class="field">
+              <span>Segunda escala</span>
+              <select name="escala2">
+                <option value="">Nenhuma</option>
+                {data.patterns.map((p) => <option value={p.slug}>{p.name}</option>)}
+              </select>
+            </label>
+            <div class="row">
+              <label class="field"><span>Primeiro dia</span><input type="date" name="inicio2" value={state.inicio2} min="2025-01-01" max="2029-12-31" /></label>
+              <label class="field"><span>Hora de início</span><input type="time" name="hora2" value={state.hora2} /></label>
+            </div>
+            <small class="muted">As folgas em comum aparecem destacadas no calendário.</small>
+          </div>
+        </details>
+        <button type="button" class="btn btn-ghost reset" data-act="reset">Voltar ao exemplo</button>
+          </div>
+        </details>
+      </form>
+    </div>
+
+    <div class="tool-main">
+      <div class="print-head" id="print-head">
+        <h2 id="ph-title">{views.printTitle}</h2>
+        <p id="ph-sub">{views.printSub}</p>
+      </div>
+      <div class="tool-bar no-print">
+        <div class="seg" role="tablist" aria-label="Visualização">
+          <button type="button" role="tab" id="tab-mes" aria-selected={startView === 'mes'} aria-controls="panel-mes" data-view="mes">Mês</button>
+          <button type="button" role="tab" id="tab-ano" aria-selected={startView === 'ano'} aria-controls="panel-ano" data-view="ano">Ano</button>
+        </div>
+        <div class="monthnav">
+          <button type="button" class="iconbtn" data-nav="-1" aria-label="Mês anterior" set:html={icons.prev}></button>
+          <span class="label" id="nav-label" aria-live="polite">{views.label}</span>
+          <button type="button" class="iconbtn" data-nav="1" aria-label="Próximo mês" set:html={icons.next}></button>
+        </div>
+      </div>
+
+      <div class="month-view" id="panel-mes" role="tabpanel" aria-labelledby="tab-mes" hidden={startView !== 'mes'}>
+        <div class="cal-wrap" id="cal-month" set:html={views.monthHtml}></div>
+        <div id="legend" set:html={views.legendHtml}></div>
+        <div class="day-detail" id="day-detail" aria-live="polite"></div>
+        <div id="summary" set:html={views.summaryHtml}></div>
+      </div>
+      <div class="year-view" id="panel-ano" role="tabpanel" aria-labelledby="tab-ano" hidden={startView !== 'ano'}>
+        <div class="cal-wrap" id="cal-year" set:html={views.yearHtml}></div>
+        <div id="legend-year" set:html={views.legendHtml}></div>
+        <div id="year-table" set:html={views.yearTableHtml}></div>
+      </div>
+
+      <p class="muted" id="hol-note" hidden>Os feriados nacionais estão disponíveis para 2026 e 2027. Neste ano, os feriados não aparecem no calendário.</p>
+      <noscript><p class="notice">Ative o JavaScript do navegador para montar a sua escala. O calendário abaixo é só um exemplo.</p></noscript>
+
+      <div class="actions" role="group" aria-label="Salvar e compartilhar">
+        <button type="button" data-act="print" aria-label="Imprimir ou salvar em PDF"><span set:html={icons.print}></span><span class="lbl-short">PDF</span><span class="lbl-long">Imprimir / salvar PDF</span></button>
+        <button type="button" data-act="ics" aria-label="Exportar para a agenda (.ics)"><span set:html={icons.ics}></span><span class="lbl-short">.ics</span><span class="lbl-long">Exportar .ics (agenda)</span></button>
+        <button type="button" class="wa" data-act="whatsapp" aria-label="Compartilhar no WhatsApp"><span set:html={icons.whatsapp}></span><span class="lbl-short">WhatsApp</span><span class="lbl-long">Compartilhar no WhatsApp</span></button>
+        <button type="button" data-act="copy" aria-label="Copiar link da escala"><span set:html={icons.link}></span><span class="lbl-short">Copiar link</span><span class="lbl-long">Copiar link</span></button>
+        <button type="button" data-act="share" hidden aria-label="Compartilhar por outros aplicativos"><span set:html={icons.share}></span><span class="lbl-short">Mais</span><span class="lbl-long">Compartilhar</span></button>
+      </div>
+      <Disclaimer />
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/tool';
+</script>

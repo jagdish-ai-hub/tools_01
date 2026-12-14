@@ -1,0 +1,31 @@
+:root {
+  /* Papel e petróleo */
+  --paper: #faf7f2;
+  --surface: #ffffff;
+  --ink: #1d2626;
+  --muted: #566260;
+  --line: #e4dccd;
+  --line-strong: #cfc4b0;
+
+  --teal: #0f5e5c;
+  --teal-dark: #0a4443;
+  --teal-tint: #d9e8e6;
+  --sand: #efe6d6;
+  --terra: #c2502a;
+  --terra-dark: #8f3414;
+  --ochre: #b7791f;
+  --ochre-ink: #8a5a12;
+  --ochre-light: #d9972b;
+  --navy: #1e2a4a;
+  --warn-bg: #fdf0e6;
+  --warn-ink: #9a3412;
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-body: 'Source Sans 3 Variable', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+
+  --radius: 10px;
+  --radius-lg: 14px;
+  --wrap: 72rem;
+  --prose: 42rem;
+  --header-h: 3.5rem;
+}

@@ -1,0 +1,11 @@
+---
+import { siteData } from '../lib/site-data';
+interface Props { checked?: string }
+const { checked } = Astro.props;
+const fmt = (s: string) => { const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; };
+---
+<aside class="notice" role="note">
+  <strong>{siteData.legalBanner.title}</strong>
+  <p>{siteData.legalBanner.text}</p>
+  {checked && <p class="meta">Última checagem das fontes: {fmt(checked)}. Revisaremos em dezembro de 2027, quando a jornada de 40 horas começar.</p>}
+</aside>
