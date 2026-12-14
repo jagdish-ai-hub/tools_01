@@ -5,8 +5,8 @@ category: escalas
 keyword: "escala 12x36 casal"
 tool: "12x36"
 related: ["24x48", "12x60"]
-published: 2026-12-14
-updated: 2026-12-14
+published: 2026-11-24
+updated: 2026-11-24
 ---
 Quando os dois trabalham em escala, a pergunta é: **quando vamos folgar juntos?** Na 12x36 a resposta depende do dia em que cada um começa, e uma pequena mudança no primeiro plantão muda tudo.
 

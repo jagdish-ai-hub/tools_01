@@ -5,7 +5,7 @@ category: direitos
 keyword: "hora extra escala 12x36"
 tool: "12x36"
 related: ["24x48", "12x60"]
-published: 2026-12-14
+published: 2026-11-14
 updated: 2026-12-14
 legalCheck: 2026-12-14
 ---

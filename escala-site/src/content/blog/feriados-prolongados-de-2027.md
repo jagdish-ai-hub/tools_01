@@ -5,8 +5,8 @@ category: calendarios
 keyword: "feriadão 2027"
 tool: "12x36"
 related: ["5x2", "24x48"]
-published: 2026-12-14
-updated: 2026-12-14
+published: 2026-12-06
+updated: 2026-12-06
 ---
 Feriadão é quando o feriado cai numa sexta ou segunda e forma um fim de semana de três dias, ou quando cai na terça ou quinta e dá para emendar. Veja como ficam os feriados de 2027 para quem trabalha de segunda a sexta.
 

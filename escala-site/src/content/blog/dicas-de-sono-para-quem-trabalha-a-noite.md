@@ -5,8 +5,8 @@ category: rotina
 keyword: "dormir trabalhando à noite"
 tool: "12x36"
 related: ["24x48", "12x60"]
-published: 2026-12-14
-updated: 2026-12-14
+published: 2026-11-06
+updated: 2026-11-06
 ---
 Trabalhar à noite faz o corpo dormir quando a claridade e o barulho do dia estão no auge. Estas são dicas gerais, e não substituem a orientação de um médico: se o sono estiver atrapalhando a sua saúde, procure atendimento.
 

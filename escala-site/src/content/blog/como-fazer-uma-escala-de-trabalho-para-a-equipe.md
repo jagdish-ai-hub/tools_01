@@ -5,8 +5,8 @@ category: escalas
 keyword: "como fazer escala de trabalho"
 tool: "5x2"
 related: ["12x36", "6x2"]
-published: 2026-12-14
-updated: 2026-12-14
+published: 2026-12-01
+updated: 2026-12-01
 ---
 Montar a escala de uma equipe parece simples até alguém pedir troca de folga, o feriado cair no meio da semana e a conta de horas não fechar. Este roteiro ajuda a organizar o processo.
 

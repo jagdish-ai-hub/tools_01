@@ -5,7 +5,7 @@ category: calendarios
 keyword: "calendário 2027 para imprimir"
 tool: "12x36"
 related: ["5x2", "24x48"]
-published: 2026-12-14
+published: 2026-12-09
 updated: 2026-12-14
 ---
 Um calendário comum não mostra a sua escala. Aqui você gera um calendário de 2027 com os seus dias de trabalho e de folga, feriados, domingos e horas noturnas, e imprime em A4.

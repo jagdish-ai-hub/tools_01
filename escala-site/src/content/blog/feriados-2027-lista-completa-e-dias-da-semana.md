@@ -5,7 +5,7 @@ category: calendarios
 keyword: "feriados 2027"
 tool: "12x36"
 related: ["5x2", "24x48"]
-published: 2026-12-14
+published: 2026-12-11
 updated: 2026-12-14
 ---
 O Brasil tem **10 feriados nacionais em 2027**. Três deles caem no sábado, o que, para quem trabalha de segunda a sexta, significa nenhum dia de folga a mais. Veja a lista e o que ela significa na prática.

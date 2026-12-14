@@ -5,8 +5,8 @@ category: escalas
 keyword: "jornada 42 horas 5x2"
 tool: "5x2"
 related: ["6x1", "4x2"]
-published: 2026-12-14
-updated: 2026-12-14
+published: 2026-11-04
+updated: 2026-11-04
 ---
 A escala 5x2 (cinco dias de trabalho, dois de folga) virou o padrão com a redução da jornada. A pergunta de quem trabalha de segunda a sexta é simples: **quantas horas por dia, afinal?** Depende do período e de haver ou não acordo coletivo.
 

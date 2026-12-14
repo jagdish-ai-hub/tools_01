@@ -5,8 +5,8 @@ category: escalas
 keyword: "escala 4x2 como funciona"
 tool: "4x2"
 related: ["4x3", "5x2"]
-published: 2026-12-14
-updated: 2026-12-14
+published: 2026-11-11
+updated: 2026-11-11
 ---
 Na escala 4x2 você trabalha quatro dias seguidos e folga dois. Ela é comum em fábricas e centrais de atendimento, e costuma agradar quem quer mais folga do que a 5x2 oferece.
 

@@ -5,7 +5,7 @@ category: direitos
 keyword: "trabalhar no feriado recebe em dobro"
 tool: "12x36"
 related: ["5x2", "24x48"]
-published: 2026-12-14
+published: 2026-11-26
 updated: 2026-12-14
 legalCheck: 2026-12-14
 ---

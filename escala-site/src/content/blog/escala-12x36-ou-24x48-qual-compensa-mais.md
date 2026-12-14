@@ -5,8 +5,8 @@ category: escalas
 keyword: "escala 12x36 ou 24x48"
 tool: "12x36"
 related: ["24x48", "12x60"]
-published: 2026-12-14
-updated: 2026-12-14
+published: 2026-10-27
+updated: 2026-10-27
 ---
 A pergunta aparece sempre que alguém troca de emprego em hospital, portaria ou segurança: **12x36 ou 24x48, qual é melhor?** Não existe resposta única, mas dá para comparar com números. Veja abaixo as diferenças e, no fim, monte o calendário das duas para ver como cada uma cai no seu ano.
 

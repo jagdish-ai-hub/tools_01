@@ -5,8 +5,8 @@ category: rotina
 keyword: "rotina escala 12x36"
 tool: "12x36"
 related: ["24x48", "12x60"]
-published: 2026-12-14
-updated: 2026-12-14
+published: 2026-10-30
+updated: 2026-10-30
 ---
 A escala 12x36 muda a relação com a semana: você tem dias livres no meio do mês e trabalha em alguns fins de semana. Com um pouco de planejamento, dá para encaixar estudo, família e descanso.
 

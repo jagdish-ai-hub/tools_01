@@ -5,7 +5,7 @@ category: direitos
 keyword: "adicional noturno como calcular"
 tool: "12x36"
 related: ["24x48", "12x60"]
-published: 2026-12-14
+published: 2026-11-09
 updated: 2026-12-14
 legalCheck: 2026-12-14
 ---

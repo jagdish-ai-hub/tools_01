@@ -5,7 +5,7 @@ category: direitos
 keyword: "banco de horas 2027"
 tool: "5x2"
 related: ["6x1", "4x2"]
-published: 2026-12-14
+published: 2026-12-04
 updated: 2026-12-14
 legalCheck: 2026-12-14
 ---

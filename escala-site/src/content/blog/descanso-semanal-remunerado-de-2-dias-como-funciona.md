@@ -5,7 +5,7 @@ category: direitos
 keyword: "descanso semanal remunerado 2 dias"
 tool: "5x2"
 related: ["6x1", "4x3"]
-published: 2026-12-14
+published: 2026-11-19
 updated: 2026-12-14
 legalCheck: 2026-12-14
 ---

@@ -5,8 +5,8 @@ category: escalas
 keyword: "escala vigilante 12x36"
 tool: "12x36"
 related: ["24x48", "24x72"]
-published: 2026-12-14
-updated: 2026-12-14
+published: 2026-11-21
+updated: 2026-11-21
 ---
 Segurança patrimonial e portaria estão entre as áreas que mais usam escala de plantão. As duas formas mais comuns são a 12x36 e a 24x48, e cada uma tem regras e consequências diferentes para quem trabalha.
 

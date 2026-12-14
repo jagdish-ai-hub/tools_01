@@ -5,8 +5,8 @@ category: escalas
 keyword: "escala 6x2 como funciona"
 tool: "6x2"
 related: ["6x1", "5x1"]
-published: 2026-12-14
-updated: 2026-12-14
+published: 2026-11-29
+updated: 2026-11-29
 ---
 A escala 6x2 é usada em lojas, shoppings e fábricas que funcionam todos os dias. Você trabalha seis dias e folga dois, e a folga muda de dia da semana a cada ciclo.
 

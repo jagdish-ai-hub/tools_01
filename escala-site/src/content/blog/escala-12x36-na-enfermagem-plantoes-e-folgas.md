@@ -5,8 +5,8 @@ category: escalas
 keyword: "escala 12x36 enfermagem"
 tool: "12x36"
 related: ["12x60", "24x48"]
-published: 2026-12-14
-updated: 2026-12-14
+published: 2026-11-16
+updated: 2026-11-16
 ---
 A 12x36 é a escala mais comum na enfermagem de hospitais e clínicas: 12 horas de plantão e 36 de descanso. Este guia mostra como ela se apresenta no dia a dia e o que conferir no seu contrato.
 

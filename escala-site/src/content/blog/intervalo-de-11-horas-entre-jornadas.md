@@ -5,7 +5,7 @@ category: direitos
 keyword: "intervalo interjornada"
 tool: "6x2"
 related: ["4x2", "5x1"]
-published: 2026-12-14
+published: 2026-11-01
 updated: 2026-12-14
 legalCheck: 2026-12-14
 ---
