@@ -38,6 +38,10 @@ const breadcrumbLd = trail
   : undefined;
 const graph = [...jsonLd, ...(breadcrumbLd ? [breadcrumbLd] : [])];
 const adClient = siteData.adsense.client;
+const clarityId = siteData.clarity?.projectId;
+const claritySnippet = clarityId
+  ? `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(clarityId)});`
+  : '';
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -72,6 +76,7 @@ const adClient = siteData.adsense.client;
     <meta name="twitter:image" content={image} />
 
     {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
+    {claritySnippet && <script is:inline set:html={`window.addEventListener('load',function(){var go=function(){${claritySnippet}};'requestIdleCallback' in window?requestIdleCallback(go,{timeout:4000}):setTimeout(go,1500)})`} />}
     {adClient && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous"></script>}
   </head>
   <body class={bodyClass}>
