@@ -8,7 +8,10 @@ import {
   WEEKDAYS_PT,
   WEEKDAYS_SHORT,
   longDate,
+  monthEnd,
   monthGrid,
+  monthStart,
+  addDays,
   parseDate,
   weekday,
 } from './dates';
@@ -231,13 +234,29 @@ const dm = (date: string): string => {
   return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
 };
 
-function weekRow(w: WeekSummary): string {
+/** Which part of a week falls outside the month being shown, as a short note. */
+function weekSpill(w: WeekSummary, year: number, month: number): string {
+  const from = monthStart(year, month);
+  const to = monthEnd(year, month);
+  const parts: string[] = [];
+  if (w.weekStart < from) {
+    const last = addDays(from, -1);
+    parts.push(`${dm(w.weekStart)} a ${dm(last)} são de ${MONTHS_PT[parseDate(last).m - 1].toLowerCase()}`);
+  }
+  if (w.weekEnd > to) {
+    const first = addDays(to, 1);
+    parts.push(`${dm(first)} a ${dm(w.weekEnd)} são de ${MONTHS_PT[parseDate(first).m - 1].toLowerCase()}`);
+  }
+  return parts.length ? `<small class="spill">${parts.join('; ')}: contam nesta semana, mas não aparecem neste calendário.</small>` : '';
+}
+
+function weekRow(w: WeekSummary, year: number, month: number): string {
   const flags: string[] = [];
   if (w.overLimit) flags.push(`<span class="flag flag-warn">acima de ${w.limitHours}h</span>`);
   if (w.restShort) flags.push(`<span class="flag flag-warn">menos de ${w.limitRestDays} dias de descanso</span>`);
   if (!flags.length && w.complete) flags.push('<span class="flag flag-ok">dentro do limite</span>');
   if (!w.complete) flags.push('<span class="flag">semana incompleta</span>');
-  return `<tr><th scope="row">${dm(w.weekStart)} a ${dm(w.weekEnd)}</th><td>${formatHours(w.hours)}</td><td>${w.restDays}</td><td>${flags.join(' ')}</td></tr>`;
+  return `<tr><th scope="row">${dm(w.weekStart)} a ${dm(w.weekEnd)}${weekSpill(w, year, month)}</th><td>${formatHours(w.hours)}</td><td>${w.restDays}</td><td>${flags.join(' ')}</td></tr>`;
 }
 
 export interface SummaryOptions {
@@ -294,7 +313,7 @@ export function renderSummary(o: SummaryOptions): string {
   const avgNote = `<p class="avg">Média semanal do ciclo: <strong>${formatHours(o.cycleAverage)}</strong> (limite em ${MONTHS_PT[o.month - 1]} de ${o.year}: ${o.limitHours}h).${
     o.cycleAverage > o.limitHours + 1e-6 ? ' A média está acima do limite.' : ''
   }</p>`;
-  const weekTable = `<details class="weeks"><summary>Horas e folgas semana a semana</summary><div class="table-wrap"><table class="data"><thead><tr><th scope="col">Semana</th><th scope="col">Horas</th><th scope="col">Folgas</th><th scope="col">Situação</th></tr></thead><tbody>${s.weeks.map(weekRow).join('')}</tbody></table></div></details>`;
+  const weekTable = `<details class="weeks"><summary>Horas e folgas semana a semana</summary><div class="table-wrap"><table class="data"><thead><tr><th scope="col">Semana</th><th scope="col">Horas</th><th scope="col">Folgas</th><th scope="col">Situação</th></tr></thead><tbody>${s.weeks.map((w) => weekRow(w, o.year, o.month)).join('')}</tbody></table></div>${s.weeks.some((w) => w.weekStart < monthStart(o.year, o.month) || w.weekEnd > monthEnd(o.year, o.month)) ? '<p class="footnote">O limite de horas é semanal. Por isso as semanas que passam de um mês para outro somam todos os plantões da semana, inclusive os dos dias que aparecem apagados no calendário.</p>' : ''}</details>`;
   return `<div class="summary"><h3>Resumo de ${MONTHS_PT[o.month - 1]} de ${o.year}</h3><dl class="tiles">${tilesHtml}</dl>${avgNote}${weekTable}<div class="night"><h4>Horas noturnas</h4>${nightLine}${controls}<p class="footnote">${esc(o.nightFootnote)}</p></div></div>`;
 }
 

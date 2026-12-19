@@ -107,7 +107,8 @@ table.mini-cal th.is-sun { color: var(--ochre-ink); }
 .avg { font-size: 0.95rem; }
 .weeks { margin: 0 0 1.2rem; }
 .weeks > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; color: var(--teal); }
-.flag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--sand); }
+.spill { display: block; font-weight: 400; color: var(--muted); font-size: 0.78rem; line-height: 1.3; margin-top: 0.2rem; }
+.flag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0.1rem 0.55rem; border-radius: 10px; line-height: 1.3; background: var(--sand); }
 .flag-warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #ebcdb4; }
 .flag-ok { background: var(--teal-tint); color: var(--teal-dark); }
 .night { background: var(--navy); color: #eef1fa; border-radius: var(--radius-lg); padding: 1rem 1.1rem; }
