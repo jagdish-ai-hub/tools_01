@@ -143,6 +143,11 @@ export function buildViews(state: ViewState, data: ToolData): Views {
       limitHours,
       nightFootnote: data.nightFootnote,
       controls: true,
+      compensated: sp.unit === 'hours',
+      compensatedNote:
+        sp.slug === '12x36'
+          ? `Na 12x36, semanas de 48h e 36h se compensam: média de ${formatHours(avg)} (CLT, art. 59-A).`
+          : 'Em escalas por plantão, semanas com mais e com menos horas se compensam; vale a média do ciclo. Confira o seu acordo ou convenção coletiva.',
     }),
     label: state.view === 'mes' ? `${month} ${state.year}` : String(state.year),
     printTitle: `${sp.name}${subj}${p2 ? ` e ${p2.name}` : ''}`,

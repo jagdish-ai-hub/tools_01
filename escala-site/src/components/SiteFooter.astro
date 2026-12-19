@@ -12,7 +12,7 @@ import { patterns, siteData } from '../lib/site-data';
       </div>
       <div>
         <h2>Escalas</h2>
-        <ul>{patterns.slice(0, 6).map((p) => (<li><a href={`/escala/${p.slug}/`}>{p.name}</a></li>))}</ul>
+        <ul>{patterns.map((p) => (<li><a href={`/escala/${p.slug}/`}>{p.name}</a></li>))}</ul>
       </div>
       <div>
         <h2>Conteúdo</h2>
