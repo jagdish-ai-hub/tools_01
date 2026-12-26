@@ -158,6 +158,13 @@ export function buildViews(state: ViewState, data: ToolData): Views {
   };
 }
 
+/** The later of the two months, so an old example or saved month never opens in the past. */
+export function notBefore(shown: { year: number; month: number }, today: { year: number; month: number }): { year: number; month: number } {
+  return shown.year * 12 + shown.month >= today.year * 12 + today.month
+    ? { year: shown.year, month: shown.month }
+    : { year: today.year, month: today.month };
+}
+
 export function initialState(data: ToolData, slug: string, year = 2027, month = 1): ViewState {
   const p = findPattern(data, slug);
   const d = defaultsFor(p);

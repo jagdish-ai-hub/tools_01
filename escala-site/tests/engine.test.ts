@@ -14,6 +14,7 @@ import { nightHours } from '../src/lib/hours';
 import { toMinutes } from '../src/lib/dates';
 import { buildIcs, foldLine } from '../src/lib/ics';
 import { buildQuery, parseQuery } from '../src/lib/url-state';
+import { notBefore } from '../src/lib/view';
 
 const patterns = patternsData as unknown as Pattern[];
 const P = (slug: string): Pattern => {
@@ -318,5 +319,17 @@ describe('share link state', () => {
     const s = parseQuery('?nome=' + encodeURIComponent('x'.repeat(200) + '\n'), patterns);
     expect(s.nome!.length).toBeLessThanOrEqual(40);
     expect(s.nome).not.toMatch(/[\u0000-\u001f]/);
+  });
+});
+
+describe('opening month', () => {
+  const jan27 = { year: 2027, month: 1 };
+  it('keeps the example month until it is in the past', () => {
+    expect(notBefore(jan27, { year: 2026, month: 12 })).toEqual(jan27);
+    expect(notBefore(jan27, jan27)).toEqual(jan27);
+  });
+  it('moves on to the current month afterwards', () => {
+    expect(notBefore(jan27, { year: 2027, month: 2 })).toEqual({ year: 2027, month: 2 });
+    expect(notBefore({ year: 2027, month: 12 }, { year: 2028, month: 1 })).toEqual({ year: 2028, month: 1 });
   });
 });

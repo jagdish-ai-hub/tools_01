@@ -1,6 +1,8 @@
 ---
 import Logo from './Logo.astro';
 import { patterns, siteData } from '../lib/site-data';
+// Set at build time, so every deploy refreshes it without shipping JS.
+const buildYear = new Date().getUTCFullYear();
 ---
 <div class="band" aria-hidden="true"></div>
 <footer class="site-footer">
@@ -35,7 +37,7 @@ import { patterns, siteData } from '../lib/site-data';
     </div>
     <div class="legal">
       <p>{siteData.disclaimer}</p>
-      <p>© 2026 {siteData.name}. Este site não é escritório de advocacia, sindicato nem órgão público.</p>
+      <p>© {buildYear} {siteData.name}. Este site não é escritório de advocacia, sindicato nem órgão público.</p>
     </div>
   </div>
 </footer>

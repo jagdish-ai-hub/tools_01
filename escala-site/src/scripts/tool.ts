@@ -12,6 +12,7 @@ import {
   defaultsFor,
   findPattern,
   initialState,
+  notBefore,
   type ToolData,
   type ViewState,
 } from '../lib/view';
@@ -61,6 +62,15 @@ function init(): void {
   const holidayYears = new Set(data.holidays.map((h) => Number(h.date.slice(0, 4))));
   let hasQuery = false;
 
+  // Open on the current month once the example or saved month is in the past.
+  // Year pages (/escala/x/2027/) stay on their own year.
+  const isYearPage = root.dataset.startView === 'ano';
+  const skipPastMonths = (): void => {
+    if (isYearPage) return;
+    const now = new Date();
+    Object.assign(state, notBefore(state, { year: now.getFullYear(), month: now.getMonth() + 1 }));
+  };
+
   // --- Restore: URL params win over localStorage, which wins over defaults. ---
   const apply = (s: ToolState): void => {
     if (s.escala) {
@@ -104,6 +114,7 @@ function init(): void {
     } catch {
       /* private mode or bad data: ignore */
     }
+    skipPastMonths();
   }
 
   // --- Rendering ---
@@ -209,6 +220,7 @@ function init(): void {
     if (changed === 'inicio' || changed === 'escala') {
       state.year = Number(state.inicio.slice(0, 4));
       state.month = Number(state.inicio.slice(5, 7));
+      if (changed === 'escala') skipPastMonths();
     }
     syncForm();
     render();
@@ -365,6 +377,7 @@ function init(): void {
     } else if (act === 'reset') {
       const fresh = initialState(data, pagePattern);
       Object.assign(state, fresh, { view: state.view });
+      skipPastMonths();
       try { localStorage.removeItem(STORE_KEY); } catch { /* ignore */ }
       history.replaceState(null, '', location.pathname);
       syncForm();
@@ -378,7 +391,8 @@ function init(): void {
   if (window.matchMedia('(min-width: 1000px)').matches) root.querySelector<HTMLDetailsElement>('#more')!.open = true;
   let saved = false;
   try { saved = !!localStorage.getItem(STORE_KEY); } catch { /* ignore */ }
-  if (hasQuery || saved) render();
+  const built = initialState(data, pagePattern);
+  if (hasQuery || saved || state.year !== built.year || state.month !== built.month) render();
   else out.holNote.hidden = holidayYears.has(state.year);
 }
 
