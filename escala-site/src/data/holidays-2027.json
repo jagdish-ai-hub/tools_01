@@ -23,7 +23,7 @@
     { "date": "2027-12-31", "weekday": "sexta", "name": "Véspera de Ano Novo (após 13h)", "type": "ponto_facultativo" }
   ],
   "brasiliaOnly": [
-    { "date": "2027-01-04", "weekday": "segunda", "name": "Preparação para a posse presidencial (só órgãos federais em Brasília)", "type": "ponto_facultativo" },
+    { "date": "2027-01-04", "weekday": "segunda", "name": "Preparação para a posse presidencial (só órgãos federais na Esplanada dos Ministérios, em Brasília)", "type": "ponto_facultativo" },
     { "date": "2027-01-05", "weekday": "terça", "name": "Posse presidencial (só órgãos federais em Brasília)", "type": "ponto_facultativo" }
   ]
 }

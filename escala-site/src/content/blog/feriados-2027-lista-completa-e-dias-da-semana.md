@@ -35,7 +35,7 @@ Três feriados caem no sábado: 1º de maio, 20 de novembro e 25 de dezembro. Os
 
 No âmbito federal, os pontos facultativos de 2027 são:
 
-- 4 de janeiro (segunda): Preparação para a posse presidencial (só órgãos federais em Brasília)
+- 4 de janeiro (segunda): Preparação para a posse presidencial (só órgãos federais na Esplanada dos Ministérios, em Brasília)
 - 5 de janeiro (terça): Posse presidencial (só órgãos federais em Brasília)
 - 8 e 9 de fevereiro (segunda e terça): Carnaval
 - 10 de fevereiro (quarta): Quarta-feira de Cinzas, até 14h
