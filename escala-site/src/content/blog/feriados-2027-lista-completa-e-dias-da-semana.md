@@ -6,7 +6,7 @@ keyword: "feriados 2027"
 tool: "12x36"
 related: ["5x2", "24x48"]
 published: 2026-12-11
-updated: 2026-12-14
+updated: 2026-12-31
 ---
 O Brasil tem **10 feriados nacionais em 2027**. Três deles caem no sábado, o que, para quem trabalha de segunda a sexta, significa nenhum dia de folga a mais. Veja a lista e o que ela significa na prática.
 
@@ -33,11 +33,23 @@ Três feriados caem no sábado: 1º de maio, 20 de novembro e 25 de dezembro. Os
 
 ## Pontos facultativos
 
-Carnaval (8 e 9 de fevereiro), Quarta-feira de Cinzas (10 de fevereiro, até 14h), Corpus Christi (27 de maio) e as vésperas de Natal e Ano Novo (24 e 31 de dezembro, após 13h) são pontos facultativos no âmbito federal. Na iniciativa privada, só valem se a empresa ou a convenção coletiva os adotar, ou se a lei do estado ou da cidade os tornar feriado.
+No âmbito federal, os pontos facultativos de 2027 são:
 
-## Datas ainda não oficiais
+- 4 de janeiro (segunda): Preparação para a posse presidencial (só órgãos federais em Brasília)
+- 5 de janeiro (terça): Posse presidencial (só órgãos federais em Brasília)
+- 8 e 9 de fevereiro (segunda e terça): Carnaval
+- 10 de fevereiro (quarta): Quarta-feira de Cinzas, até 14h
+- 27 de maio (quinta): Corpus Christi
+- 28 de maio (sexta): Ponto facultativo (sexta após Corpus Christi)
+- 1º de novembro (segunda): Dia do Servidor Público federal (transferido de 28/10)
+- 24 de dezembro (sexta): véspera de Natal, após 13h
+- 31 de dezembro (sexta): véspera de Ano Novo, após 13h
 
-A lista oficial do governo para 2027 ainda não tinha saído em 14 de dezembro de 2026. As datas seguem o conjunto de feriados da [lista oficial de 2026](https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026), com os dias de 2027 calculados. Vamos conferir quando a lista oficial sair, normalmente no fim de dezembro.
+Na iniciativa privada, só valem se a empresa ou a convenção coletiva os adotar, ou se a lei do estado ou da cidade os tornar feriado.
+
+## Lista oficial
+
+Lista oficial do governo federal: Portaria MGI nº 10.334, de 28 de dezembro de 2026, publicada no Diário Oficial da União em 29/12/2026.
 
 ## Estados e cidades
 

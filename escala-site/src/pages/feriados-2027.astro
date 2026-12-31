@@ -5,12 +5,12 @@ import FaqBlock from '../components/FaqBlock.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { allPosts } from '../lib/blog';
 import RelatedPosts from '../components/RelatedPosts.astro';
-import { holidaysByYear, holidaysSource, patterns } from '../lib/site-data';
+import { brasiliaOnly2027, holidaysByYear, holidaysSource, patterns } from '../lib/site-data';
 import { longDate, weekday, WEEKDAYS_PT } from '../lib/dates';
 
 const list = holidaysByYear[2027];
 const national = list.filter((h) => h.type === 'nacional');
-const optional = list.filter((h) => h.type !== 'nacional');
+const optional = [...list.filter((h) => h.type !== 'nacional'), ...brasiliaOnly2027].sort((a, b) => a.date.localeCompare(b.date));
 const weekend = national.filter((h) => [0, 6].includes(weekday(h.date))).length;
 const posts = (await allPosts()).filter((p) => p.data.category === 'calendarios').slice(0, 3);
 const faq = [
@@ -36,8 +36,7 @@ const description = 'Feriados nacionais de 2027 com o dia da semana, pontos facu
     </header>
 
     <div class="notice" role="note">
-      <strong>Datas calculadas, ainda não oficiais</strong>
-      <p>A lista oficial do governo para 2027 ainda não tinha sido publicada em 14 de dezembro de 2026. As datas seguem o conjunto de feriados da lista de 2026 (Portaria MGI 11.460/2025), com os dias de 2027 calculados; a Páscoa de 2027 é em 28 de março. Vamos conferir com a lista oficial quando sair, normalmente no fim de dezembro.</p>
+      <p>Lista oficial do governo federal: Portaria MGI nº 10.334, de 28 de dezembro de 2026, publicada no Diário Oficial da União em 29/12/2026.</p>
     </div>
 
     <div class="prose">
@@ -63,8 +62,8 @@ const description = 'Feriados nacionais de 2027 com o dia da semana, pontos facu
           </tbody>
         </table>
       </div>
-      <p class="muted">A lista federal também tem alguns dias facultativos que valem só para servidores federais (dias de ponte e o Dia do Servidor Público, 28 de outubro). Eles ficam de fora desta página, que é para trabalhadores do setor privado.</p>
-      <p class="muted">Fonte da lista: {holidaysSource[2027]}.</p>
+      <p>Os pontos facultativos valem para o serviço público federal. Empresas privadas não são obrigadas a dar folga nesses dias, salvo acordo, convenção coletiva ou lei local.</p>
+      <p class="muted">{holidaysSource[2027]}</p>
 
       <h2>Estados e cidades</h2>
       <p>Feriados estaduais (por exemplo, 9 de julho em São Paulo e 20 de setembro no Rio Grande do Sul) e municipais variam e não estão nesta lista. Eles serão adicionados em uma próxima versão, com um seletor de estado.</p>

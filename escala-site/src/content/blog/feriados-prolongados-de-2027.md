@@ -6,7 +6,7 @@ keyword: "feriadão 2027"
 tool: "12x36"
 related: ["5x2", "24x48"]
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-31
 ---
 Feriadão é quando o feriado cai numa sexta ou segunda e forma um fim de semana de três dias, ou quando cai na terça ou quinta e dá para emendar. Veja como ficam os feriados de 2027 para quem trabalha de segunda a sexta.
 
@@ -18,10 +18,10 @@ Feriadão é quando o feriado cai numa sexta ou segunda e forma um fim de semana
 | 6 a 10 de fevereiro | Carnaval (segunda e terça, pontos facultativos) | Sábado a quarta, com a Quarta-feira de Cinzas até 14h |
 | 26 a 28 de março | Paixão de Cristo (sexta, 26/3) | Sexta a domingo de Páscoa |
 | 21 de abril | Tiradentes (quarta) | No meio da semana; emendando quinta e sexta, vai até domingo |
-| 27 a 30 de maio | Corpus Christi (quinta, ponto facultativo) | Quinta a domingo, se houver emenda na sexta |
+| 27 a 30 de maio | Corpus Christi (quinta, ponto facultativo) | Quinta a domingo; a sexta (28/5) também é ponto facultativo federal |
 | 4 a 7 de setembro | Independência (terça, 7/9) | Sábado a terça, com emenda na segunda (6/9) |
 | 9 a 12 de outubro | Nossa Senhora Aparecida (terça, 12/10) | Sábado a terça, com emenda na segunda (11/10) |
-| 30 de outubro a 2 de novembro | Finados (terça, 2/11) | Sábado a terça, com emenda na segunda (1º/11) |
+| 30 de outubro a 2 de novembro | Finados (terça, 2/11) | Sábado a terça; a segunda (1º/11) é ponto facultativo federal do Dia do Servidor |
 | 13 a 15 de novembro | Proclamação da República (segunda, 15/11) | Sábado a segunda |
 
 ## Feriados que caem no sábado
@@ -38,4 +38,4 @@ Para escalas de plantão, o feriadão não existe como tal: o feriado vale se ca
 
 ## Observação
 
-As datas de 2027 foram calculadas a partir do conjunto de feriados de 2026 e serão conferidas com a lista oficial do governo quando ela sair. Feriados estaduais e municipais não estão incluídos.
+As datas seguem a lista oficial de 2027 (Portaria MGI nº 10.334/2026). Feriados estaduais e municipais não estão incluídos.

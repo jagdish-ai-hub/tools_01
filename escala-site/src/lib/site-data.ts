@@ -57,6 +57,8 @@ export const holidaysByYear: Record<number, Holiday[]> = {
   2027: h2027.holidays,
 };
 export const allHolidays: Holiday[] = [...h2026.holidays, ...h2027.holidays];
+/** Listed as text on the holidays page only: these days apply just in Brasília, so calendars skip them. */
+export const brasiliaOnly2027 = h2027.brasiliaOnly as Holiday[];
 export const holidaysSource: Record<number, string> = { 2026: h2026.source, 2027: h2027.source };
 
 export const getPattern = (slug: string): PatternData => {
